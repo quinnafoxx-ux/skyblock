@@ -529,6 +529,8 @@ body[data-sec="iron"] header>label,body[data-sec="iron"] #checkLbl,body[data-sec
 .pips i{width:6px;height:10px;background:var(--xp);border-radius:1px}
 .pips.d1 i{background:#c9d43f}.pips.d2 i{background:#e0a23a}.pips.d3 i{background:#e0663a}.pips.d4 i{background:#c43ae0}
 .imr.imq.done .tt{text-decoration:none}
+.mpg{flex:0 0 auto;align-self:center;font:600 13px var(--mono);color:var(--gold);white-space:nowrap}.mpg small{font-size:10px;color:var(--dim);font-weight:400}
+@media(max-width:720px){.imlist .imr .tag{display:none}}
 </style>
 </head>
 <body>
@@ -1914,9 +1916,9 @@ const DIFF=['Easy','Medium','Hard','Very hard','Endgame'];
 function accDiff(s){return s<=10?0:s<=25?1:s<=45?2:s<=65?3:4}
 function shDiff(r){return r<70?0:r<165?1:r<250?2:r<300?3:4}
 const IMRCOL={C:'#cfd2d6',U:'#55ff55',R:'#5555ff',E:'#aa00aa',L:'#ffaa00',M:'#ff55ff',S:'#ff5555'};
-let _imAccN=20,_imShN=20;
+let _imAccN=20,_imShN=20;const IM_MPR={C:3,U:5,R:8,E:12,L:16,M:22,S:3};
 function imOwnedIds(){return IMITEMS&&IMITEMS.ids&&IMITEMS.ids.size?IMITEMS.ids:null}
-function imApiNote(){if(!IMEM)return 'Easiest first. Tap one to see how to get it. Your Ironman loads by itself once your API key is in Settings, then what you own drops off this list.';if(IMITEMS&&!IMITEMS.api)return '<b class="warn">Your Ironman\u2019s Inventory API is off, so I can\u2019t see your accessories.</b> In game on the Ironman: SkyBlock Menu → Settings → API Settings → turn on Inventory API. It updates here within a few minutes.';if(!IMITEMS)return 'Reading your Ironman\u2019s accessory bag…';return ''}
+function imApiNote(){if(!IMEM)return 'Most magical power for the least effort first. Tap one to see how to get it. Your Ironman loads by itself once your API key is in Settings, then what you own drops off this list.';if(IMITEMS&&!IMITEMS.api)return '<b class="warn">Your Ironman\u2019s Inventory API is off, so I can\u2019t see your accessories.</b> In game on the Ironman: SkyBlock Menu → Settings → API Settings → turn on Inventory API. It updates here within a few minutes.';if(!IMITEMS)return 'Reading your Ironman\u2019s accessory bag…';return ''}
 function imShOwned(){const o={},l=IMEM&&IMEM.shards&&IMEM.shards.owned;if(Array.isArray(l))for(const x of l)if(x&&x.type&&x.amount_owned>0)o['SHARD_'+x.type]=(o['SHARD_'+x.type]||0)+x.amount_owned;return Object.keys(o).length?o:null}
 function pips(n){return `<span class="pips d${n}" title="${DIFF[n]}">${'<i></i>'.repeat(n+1)}</span>`}
 function imSearchBox(id,val){return `<input class="imsearch" id="${id}" type="search" placeholder="Search" value="${esc(val||'')}" autocomplete="off">`}
@@ -1925,12 +1927,12 @@ function renderImAcc(){const el=$('imaccBody');if(!el)return;const own=imOwnedId
     if(have===mem.length-1){done++;if(!S.imAccDone)continue}
     const nx=mem[Math.min(have+1,mem.length-1)],from=have>=0?mem[have][1]:'',after=mem.slice(have+2).map(m=>m[1]);
     if(q&&!(nx[1].toLowerCase().includes(q)||area.toLowerCase().includes(q)||mem.some(m=>m[1].toLowerCase().includes(q))))continue;
-    rows.push({m:nx,area,from,after,done:have===mem.length-1})}
-  rows.sort((a,b)=>q?((b.m[1].toLowerCase().includes(q)?1:0)-(a.m[1].toLowerCase().includes(q)?1:0))||a.m[3]-b.m[3]:a.m[3]-b.m[3]);
+    const mpGain=Math.max(1,(IM_MPR[nx[2]]||3)-(have>=0&&have<mem.length-1?(IM_MPR[mem[have][2]]||3):0));rows.push({m:nx,area,from,after,done:have===mem.length-1,mp:have===mem.length-1?0:mpGain,k:Math.pow(2,nx[3]/10)/mpGain})}
+  rows.sort((a,b)=>(q?((b.m[1].toLowerCase().includes(q)?1:0)-(a.m[1].toLowerCase().includes(q)?1:0)):0)||(a.done-b.done)||a.k-b.k||b.mp-a.mp);
   const shown=q?rows:rows.slice(0,_imAccN);
-  const li=r=>{const [id,n,ra,s,h]=r.m,d=accDiff(s);return `<div class="imr imq${r.done?' done':''}"><span class="imslot"><img class="ic" src="${iconUrl(id)}" alt="" loading="lazy" onerror="this.parentElement.remove()"></span><div class="imt"><div class="tt" style="color:${IMRCOL[ra]||'inherit'}">${esc(n)}</div><div class="dd">${esc(h)}${r.from?`<br><span class="dim">Upgrades your ${esc(r.from)}.</span>`:''}${r.after.length?`<br><span class="dim">Then: ${esc(r.after.slice(0,3).join(' → '))}${r.after.length>3?' …':''}</span>`:''}</div></div><span class="tag">${esc(r.area.toLowerCase())}</span>${pips(d)}</div>`};
+  const li=r=>{const [id,n,ra,s,h]=r.m,d=accDiff(s);return `<div class="imr imq${r.done?' done':''}"><span class="imslot"><img class="ic" src="${iconUrl(id)}" alt="" loading="lazy" onerror="this.parentElement.remove()"></span><div class="imt"><div class="tt" style="color:${IMRCOL[ra]||'inherit'}">${esc(n)}</div><div class="dd">${esc(h)}${r.from?`<br><span class="dim">Upgrades your ${esc(r.from)}.</span>`:''}${r.after.length?`<br><span class="dim">Then: ${esc(r.after.slice(0,3).join(' → '))}${r.after.length>3?' …':''}</span>`:''}</div></div>${r.mp?`<span class="mpg">+${r.mp}<small> MP</small></span>`:''}<span class="tag">${esc(r.area.toLowerCase())}</span>${pips(d)}</div>`};
   el.innerHTML=`<div class="card"><div class="imhead2"><div><b>${own?`${done} of ${lines}`:lines} </b><span class="dim">${own?'accessory lines maxed':'accessory lines'}</span></div>${imSearchBox('imAccQ',S.imAccQ)}</div>
-   <p class="note">${own?`Your next step in each line, easiest first. Tap one to see how to get it. Updates by itself as you play${IMITEMS&&IMITEMS.at?`, last read ${new Date(IMITEMS.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}`:''}.`:imApiNote()}</p>
+   <p class="note">${own?`Your next step in each line, most magical power for the least effort first. Tap one to see how to get it. Updates by itself as you play${IMITEMS&&IMITEMS.at?`, last read ${new Date(IMITEMS.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}`:''}.`:imApiNote()}</p>
    <div class="imlist">${shown.map(li).join('')||'<p class="note">Nothing matches.</p>'}</div>
    ${!q&&rows.length>shown.length?`<button class="chipb" id="imAccMore">Show ${Math.min(20,rows.length-shown.length)} more (${rows.length-shown.length} left)</button>`:''}
    <label class="note" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="imAccDone"${S.imAccDone?' checked':''}> Show maxed lines</label></div>`;

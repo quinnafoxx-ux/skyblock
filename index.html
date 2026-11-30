@@ -541,6 +541,20 @@ ol.forpath li{counter-increment:fp;position:relative;padding-left:28px}
 ol.forpath li::before{content:counter(fp);position:absolute;left:0;top:14px;width:20px;text-align:right;font-weight:700;opacity:.55}
 ol.forpath li.fdone{opacity:.55}ol.forpath li.fnow::before{opacity:1;color:var(--accent,#e0b04a)}
 .forg{font-weight:700;margin:14px 0 4px}
+.fhgrid{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.fhrow{display:grid;grid-template-columns:12px repeat(7,minmax(0,1fr));gap:3px;border-radius:8px;padding:2px}
+.fhrow.fhcur{outline:2px solid var(--accent,#e0b04a)}
+.fht{font-size:11px;opacity:.6;align-self:center;text-align:center}
+.fhc{min-height:46px;padding:2px 1px;border-radius:6px;font-size:min(9.5px,2.45vw);font-weight:500;letter-spacing:-.3px;line-height:1.15;border:1px solid transparent;cursor:pointer;color:inherit;word-break:normal;overflow-wrap:normal;hyphens:none;overflow:hidden}
+.fhe{background:none;border:0;cursor:default}
+.fhc.on{outline:2px solid #fff}
+.fh-max{background:#1f6f3a;border-color:#2f9b55}.fh-lvl{background:#1d5a6b;border-color:#2c8aa3}.fh-un{background:#3a4a8a;border-color:#5468c0}
+.fh-opt{background:#5a4a1d;border-color:#8a722c}.fh-alt{background:#5a2d4a;border-color:#8a4472}.fh-skip{background:#2a2a2a;border-color:#3a3a3a;color:#9a9a9a}
+.fhkey{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.fhk{font-size:11px;padding:2px 8px;border-radius:10px;border:1px solid}
+.fhdet{padding:10px;border:1px solid var(--line,#3a3a3a);border-radius:10px;margin:6px 0 10px}
+@media(min-width:721px){.fhc{font-size:12px;min-height:52px}}
+
+.fhnote{font-size:13px;opacity:.75;margin:6px 0;white-space:normal}
 </style>
 </head>
 <body>
@@ -2063,13 +2077,17 @@ const FOR_SHOP=[
  ['Foraging level cap increases','Pricey, but you need them for SkyBlock XP.'],
  ['Rosemary (Forest Essence)','Lumberjack (+20 Fortune), Forest Training (+6 Wisdom on foraging islands), Axed (+2% axe stats).'],
  ['Tree gift milestones','Up to +7 Sweep from Fig, +14 from Mangrove, +21 from Helix. They come as you forage.']];
+const FOR_HTREE=[[8, 2, "Monster Hunter", "Monster", "Hunting a critter gives +25 Forest or Desert Whispers.", "skip"], [8, 3, "Forest Speed", "F. Speed", "0.2% of your Speed as Fortune and Sweep (caps at 500 Speed).", "lvl"], [8, 4, "Essence Fortune", "Essence", "0.5% chance per level for Forest Essence to double.", "opt"], [8, 5, "Timber", "Timber", "+0.1 Timber per level.", "opt"], [8, 6, "Two-for-one", "2-for-1", "Chance for an extra Safari Ticket from Miria contests.", "skip"], [8, 7, "Forest Strength", "F. Str", "0.1% of your Strength as Fortune and Sweep (caps at 1,000 Strength).", "lvl"], [8, 8, "Beekeeper", "Bees", "A random honeycomb buff each SkyBlock day.", "skip"], [7, 3, "Half Empty", "Half Empty", "+1 Fortune, +0.4 Sweep per player on the island with Half Full (max 5).", "alt"], [7, 5, "Ricochet", "Ricochet", "1% chance per level for a thrown axe to bounce to another tree.", "opt"], [7, 7, "Half Full", "Half Full", "+1 Fortune, +0.4 Sweep per player on the island with Half Empty (max 5).", "max"], [6, 2, "Homing Axe", "Homing", "Thrown axes home in on trees on Galatea.", "skip"], [6, 3, "Forest Fisher", "Fisher", "Fishing Speed and Sea Creature Chance on foraging islands.", "skip"], [6, 4, "Strength Boost", "Str", "+2 Strength per level on foraging islands.", "skip"], [6, 5, "Starlyn Supreme", "Starlyn", "+0.2% Starlyn contest points per level.", "opt"], [6, 6, "Speed Boost", "Spd", "+1 Speed per level on foraging islands.", "skip"], [6, 7, "Efficient Forager", "Wisdom", "Foraging Wisdom.", "spare"], [6, 8, "Maniac Slicer", "Maniac", "Axe ability: throwing spends all mana for Sweep.", "skip"], [5, 3, "Tree Whisperer", "Whisper", "Tree gifts give +200 Forest or Desert Whispers.", "unlock"], [5, 5, "Center of the Forest", "Center", "+1 axe ability level and +1 token per level. Free to unlock.", "max"], [5, 7, "Free Trial", "Free Trial", "First tree gift each day has a Basic Safari Ticket.", "skip"], [4, 2, "Lottery", "Lottery", "Random daily buff: +50 Fig, Mangrove or Helix Fortune, or +10 Sweep.", "unlock"], [4, 3, "Foraging Madness", "Madness", "+10 Sweep, +50 Fortune.", "unlock"], [4, 4, "Iron Lungs", "Lungs", "Respiration.", "skip"], [4, 5, "250 Gifts", "250 Gifts", "First 250 tree gifts a day: more loot and +20 whispers each.", "unlock"], [4, 6, "Daily Wishes", "Wishes", "400-800 whispers from the first log type you cut each day.", "unlock"], [4, 7, "Early Bird", "Early Bird", "+20 Sweep, +100 Fortune for your first 250 trees a day.", "unlock"], [4, 8, "Precision Cutting", "Precise", "Cutting the marked log gives +10 Sweep on that hit.", "skip"], [3, 3, "Deep Waters", "Deep", "Pressure Resistance.", "skip"], [3, 5, "Hunter's Luck", "Hunt Luck", "Hunting Fortune.", "skip"], [3, 7, "Galatea's Might", "Might", "+0.5% combat stats on Galatea per level.", "skip"], [2, 3, "Damage Boost", "Damage", "Axe ability: double damage to Galatea creatures for 10s.", "skip"], [2, 4, "Luck of the Forest", "Luck", "Tree gifts give 0.5% more loot per level, so more whispers and HOTF XP.", "max"], [2, 5, "Foraging Fortune", "Fortune", "+3 Foraging Fortune per level.", "max"], [2, 6, "Collector", "Collector", "Chance to double berries and island resources.", "skip"], [2, 7, "Axe Toss", "Axe Toss", "Axe ability: no sweep penalty on throws for 10s.", "skip"], [1, 5, "Sweep", "Sweep", "+1 Sweep per level.", "max"]];
+const FOR_HXP=[0,3000,12000,37000,97000,197000,347000,547000];
+const FOR_HST={max:['Max','fh-max'],lvl:['Level','fh-lvl'],unlock:['Unlock','fh-un'],spare:['Spare whispers','fh-opt'],opt:['A little','fh-opt'],alt:['Swap tree','fh-alt'],skip:['Only as a path','fh-skip']};
+function forHotf(){const m=IMEM||{};const c=[m.skill_tree&&m.skill_tree.experience&&(m.skill_tree.experience.foraging||m.skill_tree.experience.forest),m.foraging_core&&m.foraging_core.experience,m.foraging&&m.foraging.hotf_experience].find(x=>typeof x==='number');if(c==null)return null;let t=0;FOR_HXP.forEach((n,i)=>{if(c>=n)t=i+1});return t}
 const FOR_HOTF=[
  [1,'Nothing to choose yet.'],
- [2,'Max Luck of the Forest first: more whispers and HOTF XP from tree gifts.'],
- [4,'Forging Madness and Lottery unlock for free. Keep leveling your first three perks.'],
- [5,'Tree Whisperer unlocks (faster whispers). Then max Peak of the Forest: it gives two more tokens for Daily Wishes, 250 Gifts and Early Bird.'],
- [6,'Foraging Wisdom. Only spend spare whispers here.'],
- [7,'Reset the tree. Level Half Full; the other new perks are optional.'],
+ [2,'Max Luck of the Forest first: more whispers and HOTF XP from tree gifts. Then Foraging Fortune.'],
+ [4,'Unlock Foraging Madness and Lottery (no levels to buy). Keep leveling Sweep, Luck of the Forest and Foraging Fortune.'],
+ [5,'Unlock Tree Whisperer (faster whispers). Then max Center of the Forest: its extra tokens go to Daily Wishes, 250 Gifts and Early Bird.'],
+ [6,'Efficient Forager (Foraging Wisdom). Only spare whispers.'],
+ [7,'Reset the tree. Level Half Full. Starlyn Supreme and Ricochet are optional.'],
  [8,'Reset again. Level Forest Speed and Strength evenly (aim for 500 Speed and 1,000 Strength on the islands). A little into Essence Fortune and Timber. Swap Tree Whisperer for Lottery once whispers are maxed.']];
 function forO(){const own=(IMITEMS&&IMITEMS.ids)||new Set(),items=(IMITEMS&&IMITEMS.items)||[],c=IMEM?imCtx(IMEM):null;
   const lv=c?c.sk('foraging'):null,has=id=>own.has(id);let axe=-1;FOR_AXES.forEach((a,i)=>{if(has(a))axe=i});
@@ -2096,13 +2114,23 @@ function renderImFor(){const el=$('imforBody');if(!el)return;const ready=!!(IMIT
   const attr=`<div class="card"><h2 class="loh">3. Attributes, in order</h2><p class="note">Work down the list. For sweep, level the shard for the tree you cut. Tap for where to find each shard.</p>${FOR_ATTR.map(([g,l])=>`<div class="forg">${esc(g)}</div><div class="imlist">${l.map(([sid,key,name,r,aid,what,how])=>{tot++;const s=at.st(aid),h=at.sh(key);if(s>0)got++;
       return row(icon(key),`<span style="color:${IMRCOL[r]||'inherit'}">${esc(name)}</span> <span class="dim" style="font-weight:400">${esc(what)}</span>`,`${esc(how||'See the Shards tab.')}${s?`<br>You’ve absorbed ${s}.`:''}${h?`<br>You have ${h} unabsorbed.`:''}`,s?`<span class="tag">${s} in</span>`:h?'<span class="tag lo-swap">absorb</span>':'')}).join('')}</div>`).join('')}<p class="note">${IMEM?`${got} of ${tot} started. `:''}Once you have a Jade Dragon, max as many cheap attributes as you can, foraging or not.</p></div>`;
   const shop=`<div class="card"><h2 class="loh">4. Shop upgrades</h2><div class="imlist">${FOR_SHOP.map(x=>row('',esc(x[0]),esc(x[1]))).join('')}</div></div>`;
-  const hotf=`<div class="card"><h2 class="loh">5. Heart of the Forest</h2><div class="imlist">${FOR_HOTF.map(([l,t])=>row('',`HOTF ${l}${l===8?'':''}`,esc(t))).join('')}</div><p class="note">Maxing the Half Full tree takes 4.9M Forest Whispers. Ignore perks with nothing to do with foraging.</p></div>`;
+  const ht=forHotf(),sel=S.forHp!=null?FOR_HTREE[S.forHp]:null;
+  const grid=[8,7,6,5,4,3,2,1].map(t=>`<div class="fhrow${ht===t?' fhcur':''}"><div class="fht">${t}</div>${[2,3,4,5,6,7,8].map(c=>{const k=FOR_HTREE.findIndex(p=>p[0]===t&&p[1]===c);if(k<0)return '<div class="fhc fhe"></div>';const p=FOR_HTREE[k];return `<button type="button" class="fhc ${FOR_HST[p[5]][1]}${S.forHp===k?' on':''}" data-forhp="${k}">${esc(p[3])}</button>`}).join('')}</div>`).join('');
+  const det=sel?`<div class="fhdet"><b>${esc(sel[2])}</b> <span class="tag">${FOR_HST[sel[5]][0]}</span> <span class="dim">Tier ${sel[0]}</span><div>${esc(sel[4])}</div></div>`:'<p class="fhnote">Tap a perk to see what it does.</p>';
+  const key=['max','lvl','unlock','opt','alt','skip'].map(k=>`<span class="fhk ${FOR_HST[k][1]}">${FOR_HST[k][0]}</span>`).join('');
+  const hotf=`<div class="card"><h2 class="loh">5. Heart of the Forest</h2>
+    <p class="fhnote">The full tree, top tier at the top. Colors follow the guide. You can only unlock a perk next to one you already have, so grey perks are just stepping stones.${ht?` <b>You’re Tier ${ht}</b> (highlighted).`:''}</p>
+    <div class="fhkey">${key}</div><div class="fhgrid">${grid}</div>${det}
+    <div class="imlist">${FOR_HOTF.map(([l,t])=>row('',`Tier ${l}`,esc(t))).join('')}</div>
+    <p class="fhnote">Center of the Forest levels are not refunded when you reset the tree, so spending on it is safe. Maxing the Half Full tree takes 4.9M Forest and 36.7M Desert Whispers.</p></div>`;
   const money=`<div class="card"><h2 class="loh">6. Making coins</h2><div class="imlist">
     ${row('','Helix to NPC: 40 to 50M an hour','Best for Ironman. Craft the logs into Helixis and sell to the NPC. Essence, Chameleon shards and Miria coupons add more (about 3 contests an hour).')}
     ${row('','Level pets in the exp share slot','Run your Jade Dragon and put another pet in the exp share slot to level it while you cut. A Jade Dragon takes 7 to 9 hours on Fig.')}
     ${row('','Use a route','Get routes from the Foraging Islands Discord. A warp key and an Etherwarp Conduit save a lot of time between trees.')}
     ${row('','High ping? Cut Fig or Mangrove','Both can be insta-broken, so ping barely matters. Mangrove needs a Jade Dragon to insta-break.')}</div></div>`;
   el.innerHTML=head+path+mods+attr+shop+hotf+money}
+
+if(document.addEventListener)document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-forhp]');if(!b)return;const k=+b.dataset.forhp;S.forHp=S.forHp===k?null:k;try{save()}catch(_){}renderImFor()});
 
 /* ---------- craft flips: buy materials, craft, sell ---------- */
 let SLOTCOST=null;

@@ -564,6 +564,8 @@ ol.forpath li.fdone{opacity:.55}ol.forpath li.fnow::before{opacity:1;color:var(-
 .fhgrid.hm .fhc{min-height:40px}
 @media(max-width:720px){body[data-sec="iron"] nav{overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start}body[data-sec="iron"] nav button{flex:0 0 22%!important;min-width:22%}}
 .fhgrid.hm .fhc{overflow-wrap:anywhere;word-break:break-word;font-size:min(9px,2.3vw);letter-spacing:-.4px}
+
+.imstat{border:1px solid var(--line2);border-radius:6px;padding:10px 12px;margin:0 0 12px;font-size:13px;line-height:1.45;display:grid;gap:6px}.imstat .chipb{justify-self:start}.imt>button[data-imhave]{margin-top:6px}
 </style>
 </head>
 <body>
@@ -1738,7 +1740,7 @@ async function imUuid(n){const k='imu_'+n.toLowerCase();if(S[k])return S[k];
 async function imLoadItems(m){const v=m.inventory||{},bag=v.bag_contents||{},d=async o=>{try{return (o&&o.data)?(await decodeInv(o.data))||[]:[]}catch(e){return []}};
   const known=[v.inv_armor,v.equipment_contents,v.inv_contents,v.ender_chest_contents,v.wardrobe_contents,v.personal_vault_contents,bag.talisman_bag,bag.fishing_bag,...Object.values(v.backpack_contents||{})];
   const extra=[],seen=new Set(known.filter(Boolean));(function walk(o,dep){if(!o||typeof o!=='object'||dep>6)return;if(typeof o.data==='string'&&o.data.length>20){if(!seen.has(o)){seen.add(o);extra.push(o)}return}for(const k in o){if(k==='backpack_icons'||k==='sacks_counts')continue;walk(o[k],dep+1)}})(m.inventory,0);
-  for(const k in m){if(/loadout|wardrobe|equipment/i.test(k))(function walk(o,dep){if(!o||typeof o!=='object'||dep>6)return;if(typeof o.data==='string'&&o.data.length>20){if(!seen.has(o)){seen.add(o);extra.push(o)}return}for(const j in o)walk(o[j],dep+1)})(m[k],0)}
+  for(const k in m){if(k!=='inventory')(function walk(o,dep){if(!o||typeof o!=='object'||dep>6)return;if(typeof o.data==='string'&&o.data.length>20){if(!seen.has(o)){seen.add(o);extra.push(o)}return}for(const j in o)walk(o[j],dep+1)})(m[k],0)}
   const parts=await Promise.all([...known.map(d),...extra.map(d)]);
   const all=parts.map(x=>x||[]).flat();return {ids:new Set(all.map(x=>x.id)),names:all.map(x=>x.name),items:all,worn:new Set([...(parts[0]||[]),...(parts[1]||[])].map(x=>x.id)),api:!!(v.inv_contents||v.inv_armor||bag.talisman_bag),at:Date.now()}}
 async function loadIron(){if(_imBusy)return;const n=imName();if(!n){IMERR='';renderIron();return}const k=getKey();if(!k){IMERR='Paste your API key in Settings first. The same key works for both accounts.';renderIron();return}
@@ -2504,6 +2506,7 @@ const FISH_INFO=[
  ['Shards that help','Water Hydra (up to +30 Fishing Speed), Sea Archer (Sea Creature Chance), Verdant (Fishing Speed on foraging islands), Night Squid (saves bait), Sea Emperor (Fishing Wisdom). Keep Magma Slug’s Infection turned off.']];
 function renderImFish(){const el=$('imfishBody');if(!el)return;if(!IMEM){el.innerHTML=eNeed();return}
   const c=imCtx(IMEM),lv=c.sk('fishing'),own=(IMITEMS&&IMITEMS.ids)||new Set(),has=id=>own.has(id),L=lv==null?0:lv;
+  const fp=[['REINDEER','Reindeer'],['HERMIT_CRAB','Hermit Crab'],['SQUID','Squid'],['AMMONITE','Ammonite'],['FLYING_FISH','Flying Fish'],['DOLPHIN','Dolphin'],['MEGALODON','Megalodon']].filter(p=>c.pet(p[0])).map(p=>p[1]);
   const arc=FISH_ARC.find(a=>L>=a[0]&&L<a[1])||FISH_ARC[FISH_ARC.length-1];
   const path=(list,pieces)=>{let top=-1;list.forEach((x,i)=>{if(has(x[0])||(pieces&&has(x[0].replace('CHESTPLATE','LEGGINGS'))))top=i});let nx=-1;list.forEach((x,i)=>{if(nx<0&&i>top&&L>=x[2])nx=i});
     return list.map((x,i)=>`<li class="${i<=top?'fdone':i===nx?'fnow':''}">${eRow(x[0],`${esc(x[1])}${pieces?' armor':''} ${eDim('Fishing '+x[2])}`,esc(x[3])+(i===top?'<br>This is the best one you own.':''),i===top?eTag('yours'):i===nx?eTag('get now',1):L<x[2]?eTag('lvl '+x[2]):'')}</li>`).join('')};
@@ -2511,8 +2514,51 @@ function renderImFish(){const el=$('imfishBody');if(!el)return;if(!IMEM){el.inne
     <div class="card"><h2 class="loh">Setup by Fishing level</h2><ol class="forpath">${FISH_ARC.map(a=>`<li class="${L>=a[1]?'fdone':a===arc?'fnow':''}">${eRow('',`Fishing ${a[0]} to ${a[1]}`,`Armor: ${esc(a[2])}.<br>Equipment: ${esc(a[3])}.<br>Rod: ${esc(a[4])}.<br>Pet: ${esc(a[5])}.`,a===arc?eTag('now',1):L>=a[1]?eTag('done'):'')}</li>`).join('')}</ol></div>
     <div class="card"><h2 class="loh">Rods</h2><ol class="forpath">${path(FISH_RODS)}</ol></div>
     <div class="card"><h2 class="loh">Armor</h2><ol class="forpath">${path(FISH_ARMOR,1)}</ol></div>
-    <div class="card"><h2 class="loh">Reforges, parts, pets and bait</h2><div class="imlist">${FISH_INFO.map(x=>eRow('',esc(x[0]),esc(x[1]))).join('')}</div></div>`}
+    <div class="card"><h2 class="loh">Reforges, parts, pets and bait</h2><div class="imlist">${FISH_INFO.map(x=>eRow('',esc(x[0]),esc(x[1])+(x[0]==='Pets'?'<br><b>'+(fp.length?'You own: '+esc(fp.join(', '))+'.':'You own none of these yet.')+'</b>':''))).join('')}</div></div>`}
 (function(){if(typeof imSecRender==='function'){const o=imSecRender;imSecRender=function(){o();try{renderImFish()}catch(e){}}}})();
+// ===== Always-current ownership: museum, every inventory blob, manual "I have this", and a status line on every Ironman tab =====
+let MUSE=null,MUSERR='',_museBusy=false,_museAt=0,_imSeen=0;
+const IM_HAVE_TABS=['imload','immine','imgard','imfish','imroad','imslay','imdung'],IM_ALL_TABS=['iron','imload','imacc','imshard','imfor','imattr','immin','imroad','imslay','imdung','immine','imgard','impets','imfish'];
+function imItemName(id){try{if(typeof ITEMDB!=='undefined'&&ITEMDB&&ITEMDB[id]&&ITEMDB[id].name)return ITEMDB[id].name}catch(_){}return typeof pretty==='function'?pretty(id):id}
+function imMerge(x){if(!x)x={ids:new Set(),names:[],items:[],worn:new Set(),api:false,at:Date.now()};
+  if(!x.real){x.real=new Set(x.ids);x.realNames=(x.names||[]).slice()}
+  x.ids=new Set(x.real);x.names=x.realNames.slice();
+  if(MUSE){for(const id of MUSE.ids)x.ids.add(id);for(const n of MUSE.names)x.names.push(n)}
+  const h=S.imHave||{};for(const id in h){if(!x.ids.has(id)){x.ids.add(id);x.names.push(imItemName(id))}}
+  return x}
+(function(){const o=imLoadItems;imLoadItems=async function(m){let x=null;try{x=await o(m)}catch(_){}return imMerge(x)};
+  const s=imSync;imSync=function(){_imSeen=Date.now();return s.apply(this,arguments)};
+  const l=loadIron;loadIron=async function(){const r=await l.apply(this,arguments);if(IMEM)_imSeen=Date.now();return r}})();
+async function museLoad(){if(_museBusy||Date.now()-_museAt<6e5||!IPROF||!IPROF.profile_id)return;const k=typeof getKey==='function'?getKey():'';if(!k)return;_museBusy=true;
+  try{const r=await fetch('https://api.hypixel.net/v2/skyblock/museum?profile='+IPROF.profile_id,{headers:{'API-Key':k}}),j=await r.json();if(!j.success)throw new Error(j.cause||'refused');
+    const u=S.imUuid||S.uuid,mm=(j.members&&(j.members[u]||Object.values(j.members)[0]))||null;if(!mm)throw new Error('Museum API is off');
+    const blobs=[];(function walk(o,d){if(!o||typeof o!=='object'||d>7)return;if(typeof o.data==='string'&&o.data.length>20){blobs.push(o);return}for(const q in o)walk(o[q],d+1)})(mm,0);
+    const parts=await Promise.all(blobs.map(async b=>{try{return (await decodeInv(b.data))||[]}catch(_){return []}})),all=parts.flat();
+    MUSE={ids:new Set(all.map(z=>z.id)),names:all.map(z=>z.name),at:Date.now()};MUSERR='';_museAt=Date.now();IMITEMS=imMerge(IMITEMS);renderIron()}
+  catch(e){MUSERR=String(e.message||e);_museAt=Date.now()-54e4}finally{_museBusy=false}}
+function imAgo(t){if(!t)return 'not yet';const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<60?s+' s ago':s<3600?Math.round(s/60)+' min ago':Math.round(s/3600)+' h ago'}
+function imStatHtml(){if(!IMEM)return '';const m=IMEM,v=m.inventory||{},off=[];
+  if(!v.inv_contents)off.push('inventory');if(!m.collection)off.push('collections');if(!(m.player_data&&m.player_data.experience))off.push('skills');if(!m.pets_data)off.push('pets');if(!MUSE&&MUSERR)off.push('museum');if(IPROF&&!IPROF.banking)off.push('bank');
+  const n=IMITEMS&&IMITEMS.real?IMITEMS.real.size:0,mu=MUSE?MUSE.ids.size:0,mk=Object.keys(S.imHave||{}).length;
+  return `<div class="imstat"><div><b>Your profile, checked <span data-imago>${imAgo(_imSeen)}</span>.</b> Re-checks every 30 seconds while this page is open. I can see ${n} different items in your inventory, ender chest, backpacks, wardrobe, equipment and bags${mu?`, plus ${mu} in your museum`:''}${mk?`, and ${mk} you marked yourself`:''}.</div>${off.length?`<div class="warn">I can’t read your ${esc(off.join(', '))}. Turn it on in game: SkyBlock Menu, Settings, API Settings. Until then those steps can’t tick themselves.</div>`:''}<div class="dim">Hypixel doesn’t share chests on your island. If a step shows something you own, tap <b>I have this</b> and it stays ticked on every tab.</div><button type="button" class="chipb" data-imrefresh>Check now</button></div>`}
+function imDecorate(){if(!IMEM)return;try{museLoad()}catch(_){}
+  const h=S.imHave||{},real=(IMITEMS&&IMITEMS.real)||new Set(),mus=(MUSE&&MUSE.ids)||new Set();
+  for(const t of IM_ALL_TABS){const el=$(t==='iron'?'ironBody':t+'Body');if(!el||!el.firstChild)continue;
+    if(!el.querySelector('.imstat')){const d=document.createElement('div');d.innerHTML=imStatHtml();if(d.firstChild)el.insertBefore(d.firstChild,el.firstChild)}
+    if(IM_HAVE_TABS.indexOf(t)<0)continue;
+    el.querySelectorAll('.imr').forEach(r=>{if(r.querySelector('[data-imhave]'))return;const im=r.querySelector('img.ic'),tt=r.querySelector('.imt');if(!im||!tt)return;const mt=(im.getAttribute('src')||'').match(/\/icon\/([^/?#]+)/);if(!mt)return;let id;try{id=decodeURIComponent(mt[1])}catch(_){return}
+      if(!/^[A-Z0-9_:;\-]+$/.test(id))return;const b=document.createElement('button');b.type='button';b.dataset.imhave=id;
+      if(h[id]&&!real.has(id)&&!mus.has(id)){b.className='chipb on';b.textContent='Marked as owned (undo)'}else if(real.has(id)||mus.has(id)){if(!mus.has(id)||real.has(id))return;const s=document.createElement('div');s.className='dim';s.dataset.imhave=id;s.textContent='In your museum.';tt.appendChild(s);return}else{if(r.closest('li.fdone,.imr.done'))return;b.className='chipb';b.textContent='I have this'}
+      tt.appendChild(b)})}}
+(function(){if(typeof imSecRender==='function'){const o=imSecRender;imSecRender=function(){o();try{imDecorate()}catch(e){}}}
+  if(!document.addEventListener)return;
+  document.addEventListener('click',e=>{const t=e.target&&e.target.closest;if(!t)return;const rf=e.target.closest('[data-imrefresh]');if(rf){e.preventDefault();rf.textContent='Checking…';_museAt=0;try{typeof refresh==='function'?refresh():loadIron()}catch(_){}return}
+    const b=e.target.closest('button[data-imhave]');if(!b)return;e.preventDefault();e.stopPropagation();const id=b.dataset.imhave;S.imHave=S.imHave||{};if(S.imHave[id])delete S.imHave[id];else S.imHave[id]=1;try{save()}catch(_){}IMITEMS=imMerge(IMITEMS);renderIron()},true);
+  // any tab that redraws itself gets its status line and buttons back
+  let q=0;const kick=()=>{if(q)return;q=setTimeout(()=>{q=0;try{imDecorate()}catch(_){}} ,60)};
+  const hook=()=>{if(typeof MutationObserver==='undefined')return;for(const t of IM_ALL_TABS){const el=$(t==='iron'?'ironBody':t+'Body');if(el)new MutationObserver(()=>{if(!el.querySelector('.imstat'))kick()}).observe(el,{childList:true})}};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hook);else setTimeout(hook,0);
+  setInterval(()=>{try{document.querySelectorAll('[data-imago]').forEach(s=>{s.textContent=imAgo(_imSeen)})}catch(_){}} ,10000)})();
 
 /* ---------- craft flips: buy materials, craft, sell ---------- */
 let SLOTCOST=null;

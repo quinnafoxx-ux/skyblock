@@ -2372,7 +2372,7 @@ const IMS_MINE=[
  ['Shards that help mining','Hideonleaf (block fortune), Miner Zombie (mining speed), Troglobyte (up to +10% HOTM XP), Silentdepth (double chest rewards), Quartzfang (speed from events), Cavernshade (mining wisdom), Galaxy Fish (mining fortune).']];
 function hotmNodes(){const m=IMEM||{};return Object.assign({},(m.skill_tree&&m.skill_tree.nodes&&m.skill_tree.nodes.mining)||{},(m.mining_core&&m.mining_core.nodes)||{})}
 function renderImMine(){const el=$('immineBody');if(!el)return;if(!IMEM){el.innerHTML=eNeed();return}
-  const m=IMEM,mc=m.mining_core||{},xp=+mc.experience||+((m.skill_tree&&m.skill_tree.experience&&m.skill_tree.experience.mining)||0),c=imCtx(m),tier=c.hotm||1,nodes=hotmNodes();
+  const m=IMEM,mc=m.mining_core||{},c=imCtx(m),xp=c.hotmXp||0,tier=c.hotm||1,nodes=hotmNodes();
   let cum=0;const cumT=ED.hotmxp.map(v=>cum+=v),nx=cumT[tier],prev=cumT[tier-1]||0;
   const lvOf=id=>{let v=nodes[id];if(v==null&&id==='core_of_the_mountain')v=nodes.special_0;return +v||0};
   const sel=S.hmP!=null?ED.perks[S.hmP]:null;
@@ -2559,6 +2559,13 @@ function imDecorate(){if(!IMEM)return;try{museLoad()}catch(_){}
   const hook=()=>{if(typeof MutationObserver==='undefined')return;for(const t of IM_ALL_TABS){const el=$(t==='iron'?'ironBody':t+'Body');if(el)new MutationObserver(()=>{if(!el.querySelector('.imstat'))kick()}).observe(el,{childList:true})}};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hook);else setTimeout(hook,0);
   setInterval(()=>{try{document.querySelectorAll('[data-imago]').forEach(s=>{s.textContent=imAgo(_imSeen)})}catch(_){}} ,10000)})();
+// HOTM tier: after the mining rework Hypixel moved HOTM XP and perks to skill_tree. Read both places, and never show a tier lower than the perks you own.
+(function(){const o=imCtx;imCtx=function(m){const c=o(m);try{let t=c.hotm||0;
+    const xp=Math.max(+((m.mining_core&&m.mining_core.experience)||0),+((m.skill_tree&&m.skill_tree.experience&&m.skill_tree.experience.mining)||0));
+    if(typeof HOTM_XP!=='undefined')for(let i=0;i<HOTM_XP.length;i++)if(xp>=HOTM_XP[i])t=Math.max(t,i+1);
+    const nd=Object.assign({},(m.skill_tree&&m.skill_tree.nodes&&m.skill_tree.nodes.mining)||{},(m.mining_core&&m.mining_core.nodes)||{});
+    if(typeof ED!=='undefined'&&ED.perks)for(const p of ED.perks){if(+nd[p[0]]>0)t=Math.max(t,10-p[3])}
+    if(Object.keys(nd).length&&t<1)t=1;c.hotm=t;c.hotmXp=xp}catch(_){}return c}})();
 
 /* ---------- craft flips: buy materials, craft, sell ---------- */
 let SLOTCOST=null;

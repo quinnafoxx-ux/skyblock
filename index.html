@@ -1720,7 +1720,10 @@ async function imUuid(n){const k='imu_'+n.toLowerCase();if(S[k])return S[k];
   try{const j=await getJSON('https://api.ashcon.app/mojang/v2/user/'+encodeURIComponent(n));if(j&&j.uuid){S[k]=j.uuid.replace(/-/g,'');save();return S[k]}}catch(e){}
   return null}
 async function imLoadItems(m){const v=m.inventory||{},bag=v.bag_contents||{},d=o=>decodeInv(o&&o.data);
-  const parts=await Promise.all([d(v.inv_armor),d(v.equipment_contents),d(v.inv_contents),d(v.ender_chest_contents),d(v.wardrobe_contents),d(v.personal_vault_contents),d(bag.talisman_bag),d(bag.fishing_bag),...Object.values(v.backpack_contents||{}).map(d)]);
+  const known=[v.inv_armor,v.equipment_contents,v.inv_contents,v.ender_chest_contents,v.wardrobe_contents,v.personal_vault_contents,bag.talisman_bag,bag.fishing_bag,...Object.values(v.backpack_contents||{})];
+  const extra=[],seen=new Set(known.filter(Boolean));(function walk(o,dep){if(!o||typeof o!=='object'||dep>6)return;if(typeof o.data==='string'&&o.data.length>20){if(!seen.has(o)){seen.add(o);extra.push(o)}return}for(const k in o){if(k==='backpack_icons'||k==='sacks_counts')continue;walk(o[k],dep+1)}})(m.inventory,0);
+  for(const k in m){if(/loadout|wardrobe|equipment/i.test(k))(function walk(o,dep){if(!o||typeof o!=='object'||dep>6)return;if(typeof o.data==='string'&&o.data.length>20){if(!seen.has(o)){seen.add(o);extra.push(o)}return}for(const j in o)walk(o[j],dep+1)})(m[k],0)}
+  const parts=await Promise.all([...known.map(d),...extra.map(d)]);
   const all=parts.map(x=>x||[]).flat();return {ids:new Set(all.map(x=>x.id)),names:all.map(x=>x.name),items:all,worn:new Set([...(parts[0]||[]),...(parts[1]||[])].map(x=>x.id)),api:!!(v.inv_contents||v.inv_armor||bag.talisman_bag),at:Date.now()}}
 async function loadIron(){if(_imBusy)return;const n=imName();if(!n){IMERR='';renderIron();return}const k=getKey();if(!k){IMERR='Paste your API key in Settings first. The same key works for both accounts.';renderIron();return}
   _imBusy=true;IMERR='Loading your Ironman profile…';renderIron();
@@ -2115,6 +2118,8 @@ const FOR_HOTF=[
  [6,'Efficient Forager (Foraging Wisdom). Only spare whispers.'],
  [7,'Reset the tree. Level Half Full. Starlyn Supreme and Ricochet are optional.'],
  [8,'Reset again. Level Forest Speed and Strength evenly (aim for 500 Speed and 1,000 Strength on the islands). A little into Essence Fortune and Timber. Swap Tree Whisperer for Lottery once whispers are maxed.']];
+const FOR_IMPLY={TREECAPITATOR_AXE:['FIG_AXE','FIGSTONE_AXE','HELIX_CHOPPER'],FIG_AXE:['FIGSTONE_AXE','HELIX_CHOPPER'],FIGSTONE_AXE:['HELIX_CHOPPER'],CANOPY_CHESTPLATE:['FIG_CHESTPLATE','HELIX_ARMOR_CHESTPLATE'],FIG_CHESTPLATE:['HELIX_ARMOR_CHESTPLATE'],MANGROVE_LOCKET:['HONEYCOMB_NECKLACE'],'FROG;4':['JADE_DRAGON;4']};
+function forImplied(id){const o=S.forOwn||{},st=(typeof FOR_PATH!=='undefined'?FOR_PATH:[]);let have=x=>{if(o[x])return true;try{const s=st.find(z=>z[0]===x);return !!(s&&IMITEMS&&IMITEMS.api&&s[5](forO()))}catch(_){return false}};return (FOR_IMPLY[id]||[]).some(have)}
 function forO(){const own=(IMITEMS&&IMITEMS.ids)||new Set(),items=(IMITEMS&&IMITEMS.items)||[],c=IMEM?imCtx(IMEM):null;
   const lv=c?c.sk('foraging'):null,has=id=>own.has(id);let axe=-1;FOR_AXES.forEach((a,i)=>{if(has(a))axe=i});
   let set=-1;['canopy','fig','helix'].forEach((k,i)=>{if(FOR_SETS[k].filter(has).length>=4)set=i});
@@ -2127,7 +2132,7 @@ function forAttrs(){const m=IMEM||{},a=m.attributes||{},st=a.stacks||a;const sh=
 function renderImFor(){const el=$('imforBody');if(!el)return;const ready=!!(IMITEMS&&IMITEMS.ids&&IMITEMS.api),o=forO(),lv=o.lv;
   const icon=id=>`<span class="imslot"><img class="ic" src="${iconUrl(id)}" alt="" loading="lazy" onerror="this.parentElement.remove()"></span>`;
   const row=(ic,tt,dd,tag,cls)=>`<div class="imr imq${cls?' '+cls:''}">${ic||''}<div class="imt"><div class="tt">${tt}</div><div class="dd">${dd}</div></div>${tag||''}</div>`;
-  let nextI=-1;S.forOwn=S.forOwn||{};const steps=FOR_PATH.map((s,i)=>{const man=!!(S.forOwn&&S.forOwn[s[0]]),done=man||(ready?!!s[5](o):false),locked=lv!=null&&s[2]>lv;if(!done&&!locked&&nextI<0&&ready)nextI=i;return {s,done,locked,man}});
+  let nextI=-1;S.forOwn=S.forOwn||{};const steps=FOR_PATH.map((s,i)=>{const man=!!(S.forOwn&&S.forOwn[s[0]])||forImplied(s[0]),done=man||(ready?!!s[5](o):false),locked=lv!=null&&s[2]>lv;if(!done&&!locked&&nextI<0&&ready)nextI=i;return {s,done,locked,man}});
   const nx=nextI>=0?steps[nextI].s:null,lockNext=ready&&nextI<0?steps.find(x=>!x.done):null;
   const head=`<div class="card"><h2 class="loh">Foraging on Ironman</h2>
     <p>${lv!=null?`You are <b>Foraging ${lv}</b>. `:''}The goal: cut <b>Helix</b> and sell to NPC, about <b>40 to 50M an hour</b> once you’re geared. Sweep matters most early, fortune later.</p>

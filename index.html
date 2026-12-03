@@ -2215,23 +2215,25 @@ async function minLoadColl(){if(MINCOLL||_minCollBusy)return;_minCollBusy=true;t
 function minUnlock(type,m){const r=MIN_REQ[type]||'';const z=r.match(/^(.+?) (I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)$/);if(!z)return {ok:null,txt:r||'See the recipe in game'};
   const c=MINCOLL&&MINCOLL[z[1].toLowerCase()];if(!c)return {ok:null,txt:r};const need=c.tiers[ROMAN[z[2]]-1]||0,have=+((m.collection||{})[c.key]||0);return {ok:have>=need,txt:r,have,need,key:c.key}}
 // [type, why, group] group: hard = hard to get without it, coins = money for Ironman, coll = collections/recipes
+// [type, why (what it's for), group, item ids it helps make]
 const MIN_WANT=[
- ['SNOW','Snow is slow to gather by hand and turns into Ice and Enchanted Snow Blocks. A classic Ironman minion.','hard'],
- ['CLAY','Clay is a pain to fish for. You need it for Enchanted Clay and several recipes.','hard'],
- ['SLIME','Slimeballs are hard to farm. Used in Slime Hat, Enchanted Slime Blocks and more.','hard'],
- ['MYCELIUM','Only found in the Mushroom Desert, slow by hand. Grows a collection most people never farm.','hard'],
- ['RED_SAND','Same story as Mycelium: Mushroom Desert only, slow by hand.','hard'],
- ['GRAVEL','Gives Flint as well as Gravel, both annoying to farm.','hard'],
- ['GHAST','Ghast Tears are rare drops. A minion is the easy way.','hard'],
- ['ENDERMAN','Ender Pearls for Enchanted Ender Pearls and many End recipes.','hard'],
- ['GLOWSTONE','Glowstone Dust without trips to the Crimson Isle.','hard'],
- ['REVENANT','Revenant Flesh and Foul Flesh (good minion fuel) without slayer grinding.','hard'],
- ['TARANTULA','Tarantula Web for spider slayer recipes.','hard'],
- ['FISHING','Fish, Prismarine, Sponge and Clay without fishing.','hard'],
- ['LAPIS','Lots of Lapis for Experiments and enchanting, and good NPC value.','coins'],
- ['SNOW','(see above) Also strong NPC coins with upgrades.','coins'],
- ['INFERNO','Best money minion in the game. Needs Blaze Slayer III.','coins'],
- ['VAMPIRE','Hemovibe for Rift items. Needs the Hemovibe collection.','hard']];
+ ['SNOW','Coins. With a Super Compactor it turns snow into Enchanted Snow Blocks that sell well to the NPC, and it runs with no blocks to place. One of the best Ironman coin minions.','coins',[]],
+ ['LAPIS','Coins and XP. Lapis sells well and gives tons of enchanting XP for Experiments.','coins',[]],
+ ['INFERNO','The best coin minion in the game once you can craft it.','coins',[]],
+ ['CLAY','Clay is slow to get (only fishing or digging). Needed for the Clay Bracelet, Hotspot Talisman and Hotspot Ring (Magic Power) and the Water Orb.','hard',['CLAY_BRACELET','HOTSPOT_TALISMAN','HOTSPOT_RING','WATER_ORB']],
+ ['SLIME','Slimeballs only drop from slimes. Needed for the Slime Hat, Launch Pads and Magma Cream.','hard',['SLIME_HAT']],
+ ['GHAST','Ghast Tears are rare drops. Needed for the Ghast Cloak and Silver Fang.','hard',['GHAST_CLOAK','SILVER_FANG']],
+ ['ENDERMAN','Ender Pearls for 31 recipes: travel scrolls, portals, Absolute Ender Pearl, Ender Bow.','hard',['ABSOLUTE_ENDER_PEARL','ENDER_BOW']],
+ ['GLOWSTONE','Glowstone Dust without Crimson Isle trips. Needed for the Glowstone Gauntlet and Shiny Prism.','hard',['GLOWSTONE_GAUNTLET','SHINY_PRISM']],
+ ['MAGMA_CUBE','Magma Cream for the Lava Talisman and Magma Necklace (Magic Power and fire resistance).','hard',['LAVA_TALISMAN','MAGMA_NECKLACE']],
+ ['REVENANT','Revenant Flesh without slayer grinding: Zombie Ring and Wand of Healing. Also makes Foul Flesh, a good minion fuel.','hard',['ZOMBIE_RING','WAND_OF_HEALING']],
+ ['TARANTULA','Tarantula Web for the Spider Ring, Recluse Fang and Spider Shortbow.','hard',['SPIDER_RING','RECLUSE_FANG','SCORPION_BOW']],
+ ['FISHING','Sponge and Prismarine without fishing: Sea Creature Talisman and Ring, Sponge Belt, Prismarine Necklace.','hard',['SEA_CREATURE_TALISMAN','SEA_CREATURE_RING','SPONGE_BELT','PRISMARINE_NECKLACE']],
+ ['ICE','Ice for the Glacial Ring and Packed Ice.','hard',['GLACIAL_RING']],
+ ['GRAVEL','Flint comes from gravel. Flint Arrows and Tarantula Silk need it.','hard',[]],
+ ['MYCELIUM','Mushroom Desert only and slow by hand. Mainly collection progress and SkyBlock XP, plus the Mushroom Biome Stick.','hard',['MUSHROOM_BIOME_STICK']],
+ ['RED_SAND','Mushroom Desert only and slow by hand. Mainly for collection progress and SkyBlock XP.','hard',[]],
+ ['VAMPIRE','Hemovibe for the Blood Donor Talisman (Magic Power) in the Rift.','hard',['BLOOD_DONOR_TALISMAN']]];
 function renderImMin(){const el=$('imminBody');if(!el)return;if(!IMEM){el.innerHTML='<div class="card"><p class="note">Add your API key in Settings and your Ironman minions load by themselves.</p></div>';return}
   if(!MINCOLL)minLoadColl();
   const m=IMEM,mi=imMinions(m),cg=(m.player_data&&m.player_data.crafted_generators)||[],tiers={};for(const g of cg){const z=g.match(/^(.*)_(\d+)$/);if(z)tiers[z[1]]=Math.max(tiers[z[1]]||0,+z[2])}
@@ -2246,10 +2248,10 @@ function renderImMin(){const el=$('imminBody');if(!el)return;if(!IMEM){el.innerH
   const card1=`<div class="card"><h2 class="loh">Next unique minions</h2><p><b>${mi.uniq}</b> unique crafted, <b>${mi.slots}</b> minion slots.${mi.next?` <b>${toNext}</b> more for slot ${mi.next.s}.`:''}</p><p class="fhnote">Easiest first: the cheapest materials you can already craft. Each new type or tier counts once. Locked ones need more collection first.</p><ol class="forpath">${list}</ol>${opts.length>25?`<button type="button" class="chipb" data-minall="1">${S.minAll?'Show fewer':'Show all '+opts.length}</button>`:''}</div>`;
   // what to place
   const seen=new Set(),grp={hard:[],coins:[],coll:[]};
-  for(const [t,why,g] of MIN_WANT){const k=g+t;if(seen.has(k))continue;seen.add(k);const u=minUnlock(t,m),have=tiers[t]||0;grp[g].push({t,why,have,u})}
+  const ownIds=(IMITEMS&&IMITEMS.ids)||new Set();for(const [t,why,g,ids] of MIN_WANT){const k=g+t;if(seen.has(k))continue;seen.add(k);const u=minUnlock(t,m),have=tiers[t]||0,missing=(ids||[]).filter(x=>!ownIds.has(x));grp[g].push({t,why,have,u,ids:ids||[],missing})}
   // collections with no minion yet: cheapest new types you can craft now
   const newTypes=opts.filter(o=>o.n===1&&o.u.ok!==false).slice(0,6);
-  const want=x=>row(x.t+'_GENERATOR_1',`${esc(pretty(x.t))} Minion <span class="dim" style="font-weight:400">${x.have?'you have tier '+roman(x.have):x.u.ok===false?'locked':'not crafted yet'}</span>`,`${esc(x.why)}${x.u.ok===false?`<br>Needs ${esc(x.u.txt)} collection (${fmt(x.u.have)} of ${fmt(x.u.need)}).`:x.u.txt?`<br><span class="dim">Unlock: ${esc(x.u.txt)}</span>`:''}${x.have&&x.have<11?`<br>Upgrade it toward tier XI: higher tiers work much faster.`:''}`,x.have?`<span class="tag">T${x.have}</span>`:x.u.ok===false?'<span class="tag">locked</span>':'<span class="tag lo-swap">get it</span>');
+  const want=x=>row(x.t+'_GENERATOR_1',`${esc(pretty(x.t))} Minion <span class="dim" style="font-weight:400">${x.have?'you have tier '+roman(x.have):x.u.ok===false?'locked':'not crafted yet'}</span><div class="dim" style="font-weight:400;font-size:13px">${esc(x.why)}</div>`,`${x.ids.length&&IMITEMS&&IMITEMS.api?(x.missing.length?`<b>You still need:</b> ${x.missing.map(i=>esc(pretty(i))).join(', ')}.`:'<span class="good">You already have everything it\u2019s needed for.</span>'):''}${x.u.ok===false?`<br>Needs ${esc(x.u.txt)} collection (${fmt(x.u.have)} of ${fmt(x.u.need)}).`:x.u.txt?`<br><span class="dim">Unlock: ${esc(x.u.txt)}</span>`:''}${x.have&&x.have<11?`<br>Upgrade it toward tier XI: higher tiers work much faster.`:''}`,x.have?`<span class="tag">T${x.have}</span>`:x.u.ok===false?'<span class="tag">locked</span>':'<span class="tag lo-swap">get it</span>');
   const card2=`<div class="card"><h2 class="loh">What to have placed</h2>
     <div class="forg">Hard to get without a minion</div><div class="imlist">${grp.hard.map(want).join('')}</div>
     <div class="forg">Coins for Ironman (sell to NPC)</div><div class="imlist">${grp.coins.map(want).join('')}</div>

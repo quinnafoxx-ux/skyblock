@@ -565,7 +565,9 @@ ol.forpath li.fdone{opacity:.55}ol.forpath li.fnow::before{opacity:1;color:var(-
 @media(max-width:720px){body[data-sec="iron"] nav{overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start}body[data-sec="iron"] nav button{flex:0 0 22%!important;min-width:22%}}
 .fhgrid.hm .fhc{overflow-wrap:anywhere;word-break:break-word;font-size:min(9px,2.3vw);letter-spacing:-.4px}
 
-.imstat{border:1px solid var(--line2);border-radius:6px;padding:10px 12px;margin:0 0 12px;font-size:13px;line-height:1.45;display:grid;gap:6px}.imstat .chipb{justify-self:start}.imt>button[data-imhave]{margin-top:6px}
+.imstat{margin:0 0 10px;font-size:12.5px;line-height:1.5;display:grid;gap:4px}.imstat .chipb{margin-left:6px}.imt>button[data-imhave]{margin-top:6px}
+
+.swgin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.swgin input{width:7.5em;padding:8px;font:inherit;border:1px solid var(--line2);border-radius:6px;background:transparent;color:inherit;margin-left:6px}.swgh{font-size:1em;margin:14px 0 6px}.swgmore{margin-top:10px}.swgmore summary{cursor:pointer;padding:8px 0}.imnextbox{padding-top:4px;padding-bottom:4px}
 </style>
 </head>
 <body>
@@ -2414,7 +2416,7 @@ function renderImGard(){const el=$('imgardBody');if(!el)return;if(!IMEM){el.inne
   const armorNext=FARM_ARMOR.find(a=>fl!=null&&fl<a[0]),armorNow=FARM_ARMOR.filter(a=>fl!=null&&fl>=a[0]).pop();
   const have=!!GARD;
   el.innerHTML=`<div class="card"><h2 class="loh">Garden</h2>${have?`<p>Garden level <b>${gl}</b>${nxt?`: ${fmt(gx)} of ${fmt(nxt)} XP for level ${gl+1}`:' (max 15)'}.${eBar(nxt?(gx-prev)/(nxt-prev):1)}</p><p class="fhnote">Garden XP comes from visitors and crop milestones.${cd.unique_npcs_served!=null?` Unique visitors served: ${cd.unique_npcs_served} of ${ED.nvis}.`:''}${cd.total_completed!=null?` Offers accepted: ${fmt(cd.total_completed)}.`:''}</p>`:`<p class="note">${GARDERR?esc(GARDERR):'Loading your Garden…'} The checklist below still applies.</p>`}</div>
-    ${(()=>{const steps=[];if(fl!=null&&fl<40)steps.push('Use an Epic or Legendary Rabbit until Farming 40.');if(armorNext)steps.push('Farm toward '+armorNext[1]+' (Farming '+armorNext[0]+'). Swap the whole set at once.');if(have){const nt=IMS_GTOOLS[gl];if(nt)steps.push('Garden '+(gl+1)+' unlocks the '+nt+'.');if(gl<7)steps.push('Garden 7 unlocks the Greenhouse.');if(plots<ED.nplots)steps.push('Unlock more plots: '+(ED.nplots-plots)+' left, +3 fortune each.');const cu0=upRows.find(u=>u.cost);if(cu0)steps.push('Cheapest crop upgrade: '+cu0.nm+' for '+fmt(cu0.cost)+' Copper.')}return steps.length?`<div class="card"><h2 class="loh">Do these next</h2><ol class="forpath">${steps.map(s=>`<li>${eRow('',esc(s),'')}</li>`).join('')}</ol></div>`:''})()}
+    ${(()=>{const steps=[];if(fl!=null&&fl<40)steps.push('Use an Epic or Legendary Rabbit until Farming 40.');if(armorNext)steps.push('Farm toward '+armorNext[1]+' (Farming '+armorNext[0]+'). Swap the whole set at once.');if(have){const nt=IMS_GTOOLS[gl];if(nt)steps.push('Garden '+(gl+1)+' unlocks the '+nt+'.');if(gl<7)steps.push('Garden 7 unlocks the Greenhouse.');if(plots<ED.nplots)steps.push('Unlock more plots: '+(ED.nplots-plots)+' left, +3 fortune each.');const cu0=upRows.find(u=>u.cost);if(cu0)steps.push('Cheapest crop upgrade: '+cu0.nm+' for '+fmt(cu0.cost)+' Copper.')}return steps.length?`<div class="card"><div class="fornext"><div><div class="dim">Your next step</div><b>${esc(steps[0])}</b>${steps.length>1?`<div class="dim" style="margin-top:8px">After that</div>${steps.slice(1).map(s=>`<div>${esc(s)}</div>`).join('')}`:''}</div></div></div>`:''})()}
     <div class="card"><h2 class="loh">Farming Fortune checklist</h2><p class="fhnote">Permanent fortune, cheapest wins first. More fortune means more crops per break.</p><div class="imlist">
       ${eRow('',`Garden plots: +3 each, up to +72 ${have?eDim('you have '+plots+' of '+ED.nplots+' (+'+plots*3+')'):''}`,'Unlock plots with Compost at the Desk. Keep the Composter running so you always have some.',have?(plots>=ED.nplots?eTag('done'):eTag('+'+(ED.nplots-plots)*3+' left',1)):'')}
       ${eRow('',`Crop upgrades: +5 per level, up to +45 per crop`,`Bought with Copper at the Desk. Costs per level: ${ED.cropup.join(', ')} Copper.${have?'<br>'+upRows.map(u=>`${esc(u.nm)}: level ${u.l} of 9${u.cost?', next costs '+fmt(u.cost)+' Copper':''}`).join('<br>'):''}<br>Upgrade the crop you actually farm first.`,have?eTag(upRows.filter(u=>u.l>=9).length+'/10 max'):'')}
@@ -2511,7 +2513,7 @@ function renderImFish(){const el=$('imfishBody');if(!el)return;if(!IMEM){el.inne
   const arc=FISH_ARC.find(a=>L>=a[0]&&L<a[1])||FISH_ARC[FISH_ARC.length-1];
   const path=(list,pieces)=>{let top=-1;list.forEach((x,i)=>{if(has(x[0])||(pieces&&has(x[0].replace('CHESTPLATE','LEGGINGS'))))top=i});let nx=-1;list.forEach((x,i)=>{if(nx<0&&i>top&&L>=x[2])nx=i});
     return list.map((x,i)=>`<li class="${i<=top?'fdone':i===nx?'fnow':''}">${eRow(x[0],`${esc(x[1])}${pieces?' armor':''} ${eDim('Fishing '+x[2])}`,esc(x[3])+(i===top?'<br>This is the best one you own.':''),i===top?eTag('yours'):i===nx?eTag('get now',1):L<x[2]?eTag('lvl '+x[2]):'')}</li>`).join('')};
-  el.innerHTML=`<div class="card"><h2 class="loh">Fishing on Ironman</h2><p>${lv!=null?`You are <b>Fishing ${lv}</b>. `:''}Use this setup until Fishing ${arc[1]}:</p><div class="fornext"><div><div><b>Armor:</b> ${esc(arc[2])}</div><div><b>Equipment:</b> ${esc(arc[3])}</div><div><b>Rod:</b> ${esc(arc[4])}</div><div><b>Pet:</b> ${esc(arc[5])}</div></div></div><p class="fhnote">From the Ironman Sweats fishing guide (by mew). It upgrades at every chance; skipping a step is fine.</p></div>
+  el.innerHTML=`<div class="card"><h2 class="loh">Fishing on Ironman</h2><p>${lv!=null?`You are <b>Fishing ${lv}</b>. `:''}Use this setup until Fishing ${arc[1]}:</p>${(()=>{const pick=(list,pc)=>{let top=-1;list.forEach((x,i)=>{if(has(x[0])||(pc&&has(x[0].replace('CHESTPLATE','LEGGINGS'))))top=i});let n=null;list.forEach((x,i)=>{if(i>top&&L>=x[2])n=x});return n};const r=pick(FISH_RODS),a2=pick(FISH_ARMOR,1);const one=r?['Get the '+r[1],r[3]]:a2?['Get '+a2[1]+' armor',a2[3]]:['Fish in the Backwater Bayou to Fishing '+arc[1],'You already have the best rod and armor for your level. The next upgrades open at higher levels.'];return `<div class="fornext"><div><div class="dim">Your next step</div><b>${esc(one[0])}</b><div>${esc(one[1])}</div></div></div>`})()}<div class="fornext"><div><div class="dim">Full setup for your level</div><div><b>Armor:</b> ${esc(arc[2])}</div><div><b>Equipment:</b> ${esc(arc[3])}</div><div><b>Rod:</b> ${esc(arc[4])}</div><div><b>Pet:</b> ${esc(arc[5])}</div></div></div><p class="fhnote">From the Ironman Sweats fishing guide (by mew). It upgrades at every chance; skipping a step is fine.</p></div>
     <div class="card"><h2 class="loh">Setup by Fishing level</h2><ol class="forpath">${FISH_ARC.map(a=>`<li class="${L>=a[1]?'fdone':a===arc?'fnow':''}">${eRow('',`Fishing ${a[0]} to ${a[1]}`,`Armor: ${esc(a[2])}.<br>Equipment: ${esc(a[3])}.<br>Rod: ${esc(a[4])}.<br>Pet: ${esc(a[5])}.`,a===arc?eTag('now',1):L>=a[1]?eTag('done'):'')}</li>`).join('')}</ol></div>
     <div class="card"><h2 class="loh">Rods</h2><ol class="forpath">${path(FISH_RODS)}</ol></div>
     <div class="card"><h2 class="loh">Armor</h2><ol class="forpath">${path(FISH_ARMOR,1)}</ol></div>
@@ -2587,7 +2589,7 @@ function renderImVoid(){const el=$('imvoidBody');if(!el)return;if(!IMEM){el.inne
   const kNext=VG_KAT[kTop+1];
   const tiers=VG_TIERS.map(t=>{const need=t[3],done=need.filter(ok).length;return `<div class="card"><h2 class="loh">${t[1]} ${t[0]===stage?eTag('you are here',1):kills[t[0]-1]?eTag(fmt(kills[t[0]-1])+' kills'):''}</h2><p class="fhnote">${esc(t[2])} You have ${done} of ${need.length}.</p><div class="imlist">${need.map(r=>{const h=ok(r);return eRow(r[0]?r[0][0]:'',esc(r[1]),esc(r[2]),h?eTag('have'):/Optional|Only if/.test(r[2])?eTag('optional'):eTag('missing',1),h?'done':'')}).join('')}</div></div>`}).join('');
   el.innerHTML=`<div class="card"><h2 class="loh">Voidgloom Seraph</h2><p>You are <b>Enderman Slayer ${lv}</b> with <b>${mp||'?'}</b> Magic Power. Kills: ${kills.map((k,i)=>'T'+(i+1)+' '+fmt(k)).join(', ')}.</p>
-      <div class="fornext"><div><div class="dim">Do these now</div><div><b>Fight ${tier[1]}.</b> ${esc(tier[2])}</div>${miss.length?`<div><b>Still missing for it:</b> ${esc(miss.slice(0,4).map(r=>r[1]).join('; '))}${miss.length>4?', and '+(miss.length-4)+' more':''}.</div>`:'<div>You have everything the guide lists for this tier.</div>'}${kNext?`<div><b>Next katana:</b> ${esc(kNext[1])}${lv<kNext[3]?' (needs Enderman Slayer '+kNext[3]+'; you are '+lv+')':' (you have the slayer level)'}.</div>`:''}</div></div>
+      <div class="fornext"><div><div class="dim">Your next step</div>${miss.length?`<div style="font-size:1.05em"><b>Get: ${esc(miss[0][1])}.</b> ${esc(miss[0][2])}</div><div class="dim" style="margin-top:8px">After that</div>${miss.length>1?`<div>${esc(miss.slice(1,4).map(r=>r[1]).join('; '))}${miss.length>4?', and '+(miss.length-4)+' more':''}.</div>`:''}<div>Then fight ${tier[1]}. ${esc(tier[2])}</div>`:`<div style="font-size:1.05em"><b>Fight ${tier[1]}.</b> ${esc(tier[2])} You have everything the guide lists for it.</div>`}${kNext?`<div><b>Next katana:</b> ${esc(kNext[1])}${lv<kNext[3]?' (needs Enderman Slayer '+kNext[3]+'; you are '+lv+')':' (you have the slayer level)'}.</div>`:''}</div></div>
       <p class="fhnote">Built from the Voidgloom guide you sent. Ticks come from your profile. Pet level and reforges aren’t checked, only that you own the item.</p></div>
     <div class="card"><h2 class="loh">Katana path</h2><ol class="forpath">${VG_KAT.map((k,i)=>`<li class="${i<=kTop?'fdone':i===kTop+1?'fnow':''}">${eRow(k[0][0],esc(k[1]),esc(k[2]),i<=kTop?eTag(i===kTop?'yours':'done'):lv>=k[3]?eTag('can craft',1):eTag('Slayer '+k[3]))}</li>`).join('')}</ol></div>
     ${tiers}
@@ -2619,7 +2621,7 @@ function imAgo(t){if(!t)return 'not yet';const s=Math.max(0,Math.round((Date.now
 function imStatHtml(){if(!IMEM)return '';const m=IMEM,v=m.inventory||{},off=[];
   if(!v.inv_contents)off.push('inventory');if(!m.collection)off.push('collections');if(!(m.player_data&&m.player_data.experience))off.push('skills');if(!m.pets_data)off.push('pets');if(!MUSE&&MUSERR)off.push('museum');if(IPROF&&!IPROF.banking)off.push('bank');
   const n=IMITEMS&&IMITEMS.real?IMITEMS.real.size:0,mu=MUSE?MUSE.ids.size:0,mk=Object.keys(S.imHave||{}).length;
-  return `<div class="imstat"><div><b>Your profile, checked <span data-imago>${imAgo(_imSeen)}</span>.</b> Re-checks every 30 seconds while this page is open. I can see ${n} different items in your inventory, ender chest, backpacks, wardrobe, equipment and bags${mu?`, plus ${mu} in your museum`:''}${mk?`, and ${mk} you marked yourself`:''}.</div>${off.length?`<div class="warn">I can’t read your ${esc(off.join(', '))}. Turn it on in game: SkyBlock Menu, Settings, API Settings. Until then those steps can’t tick themselves.</div>`:''}<div class="dim">Hypixel doesn’t share chests on your island. If a step shows something you own, tap <b>I have this</b> and it stays ticked on every tab.</div><button type="button" class="chipb" data-imrefresh>Check now</button></div>`}
+  return `<div class="imstat"><div class="dim">Profile checked <span data-imago>${imAgo(_imSeen)}</span>. ${n} items seen${mu?', '+mu+' in museum':''}${mk?', '+mk+' marked by you':''}. <button type="button" class="chipb" data-imrefresh>Check now</button></div>${off.length?`<div class="warn">I can\u2019t read your ${esc(off.join(', '))}. Turn it on in game: SkyBlock Menu, Settings, API Settings.</div>`:''}</div>`}
 function imDecorate(){if(!IMEM)return;try{museLoad()}catch(_){}
   const h=S.imHave||{},real=(IMITEMS&&IMITEMS.real)||new Set(),mus=(MUSE&&MUSE.ids)||new Set();
   for(const t of IM_ALL_TABS){const el=$(t==='iron'?'ironBody':t+'Body');if(!el||!el.firstChild)continue;
@@ -2665,8 +2667,9 @@ function renderImDung(){const el=$('imdungBody');if(!el)return;if(!IMEM){el.inne
   let nextI=-1;DG.forEach((x,i)=>{if(nextI<0&&!comp(x[0]))nextI=i});const nx=nextI>=0?DG[nextI]:null;
   const utilMiss=DGG_UTIL.filter(u=>!has(u[0])),eqMiss=DGG_EQUIP.filter(u=>!has(u[0]));
   const now=[];
+  const wNow=wNext<DGG_WEAP.length&&wOpen(wNext)?`<b>Weapon:</b> get the ${esc(DGG_WEAP[wNext][1])}. ${esc(DGG_WEAP[wNext][2])}`:'';if(wNow)now.push(wNow);
   if(nx)now.push(`<b>Floor:</b> ${esc(nx[1])} (${esc(nx[2])}). ${L>=nx[3]?'You have the level to enter.':'Needs Catacombs '+nx[3]+'; you are '+L+'.'}${DGG_REC[nx[0]]?' The guide says be Catacombs '+DGG_REC[nx[0]]+'.':''}`);
-  if(wNext<DGG_WEAP.length)now.push(`<b>Weapon:</b> ${esc(DGG_WEAP[wNext][1])}. ${esc(wNote(wNext)||DGG_WEAP[wNext][2])}`);
+  if(!wNow&&wNext<DGG_WEAP.length)now.push(`<b>Weapon:</b> ${esc(DGG_WEAP[wNext][1])}. ${esc(wNote(wNext)||DGG_WEAP[wNext][2])}`);
   if(aTop<1)now.push(`<b>Armor:</b> 5-star Young Dragon armor. Farm Lost Adventurers in the Entrance to Floor 2 for fragments.`);else if(aTop<3)now.push(comp(7)?`<b>Armor:</b> Necron chestplate and leggings, Maxor boots and the floor’s Golden or Diamond Head.`:`<b>Armor:</b> keep Young Dragon. It is enough for every normal floor.`);else if(aTop<4)now.push(`<b>Armor:</b> Skeleton Master Chestplate from Master 7, at about Catacombs 40.`);
   if(utilMiss.length)now.push(`<b>Utility:</b> ${utilMiss.length} of ${DGG_UTIL.length} items missing. Next: ${esc(utilMiss[0][1])}.`);
   const lad=(list,top,next,noteFn)=>list.map((x,i)=>`<li class="${i<=top?'fdone':i===next?'fnow':''}">${eRow(x[0][0],esc(x[1]),esc(x[2])+(noteFn&&i>top&&noteFn(i)?'<br><b>'+esc(noteFn(i))+'</b>':''),i<=top?eTag(i===top?'yours':'done'):i===next?eTag('next',1):'')}</li>`).join('');
@@ -2675,7 +2678,7 @@ function renderImDung(){const el=$('imdungBody');if(!el)return;if(!IMEM){el.inne
   const cls=d.player_classes||{},clsRow=['healer','mage','berserk','archer','tank'].map(k=>`${k[0].toUpperCase()+k.slice(1)} ${Math.floor(cataLevel((cls[k]||{}).experience))}`).join(', ');
   const lk=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`;
   el.innerHTML=`<div class="card"><h2 class="loh">Dungeons</h2><p>You are <b>Catacombs ${L}</b>${eBar(lv-L)}</p><p class="fhnote">Classes: ${esc(clsRow)}.${d.secrets?` Secrets found: ${fmt(d.secrets)}.`:''}</p>
-      ${now.length?`<div class="fornext"><div><div class="dim">Do these now</div>${now.map(s=>`<div>${s}</div>`).join('')}</div></div>`:''}<p class="fhnote">Built from the Ironman dungeon guide you sent. Ticks come from your profile.</p></div>
+      ${now.length?`<div class="fornext"><div><div class="dim">Your next step</div><div style="font-size:1.05em">${now[0]}</div>${now.length>1?`<div class="dim" style="margin-top:8px">After that</div>${now.slice(1).map(s=>`<div>${s}</div>`).join('')}`:''}</div></div>`:''}<p class="fhnote">Built from the Ironman dungeon guide you sent. Ticks come from your profile.</p></div>
     <div class="card"><h2 class="loh">1. Weapons</h2><p class="fhnote">The three cleavers are the best clear on Ironman until Terminator and Hyperion. All from Ophelia in the Dungeon Hub.</p><ol class="forpath">${lad(DGG_WEAP,wTop,wNext,wNote)}</ol></div>
     <div class="card"><h2 class="loh">2. Armor</h2><p class="fhnote">Young Dragon should carry you through every normal floor. The later sets are for Floor 7 and Master Mode.</p><ol class="forpath">${lad(DGG_ARMOR,aTop,aTop<1?1:aTop===1&&!comp(7)?-1:aTop<3?3:4)}</ol></div>
     <div class="card"><h2 class="loh">3. Equipment</h2><p class="fhnote">${eqMiss.length?eqMiss.length+' of '+DGG_EQUIP.length+' missing.':'You have all of it.'}</p><div class="imlist">${chk(DGG_EQUIP)}</div></div>
@@ -2690,6 +2693,68 @@ function renderImDung(){const el=$('imdungBody');if(!el)return;if(!IMEM){el.inne
       ${eRow('','Which chests you get','Wood, Gold and Diamond are always there. Emerald needs an A, Obsidian needs an S, Bedrock needs an S+ and only exists on Floor 5 and up.')}
       ${eRow('','Paul as mayor','His EZPZ perk adds 10 score, so S+ is much easier. Push new floors while he’s in office.')}
     </div></div>`}
+// ===== Sweep goal (Foraging tab) + one clear next step at the top of every Ironman tab =====
+// Helix: Sweep needed for N logs per swing (wiki Sweep/Values, Helix Tree column)
+const SWG_HELIX=[[1,150],[2,160],[3,170],[4,200],[5,230],[6,260],[7,320],[8,380],[9,440],[10,540],[11,640],[12,740],[13,890],[14,1040],[15,1190],[16,1390],[17,1590],[18,1790]];
+function swgLogs(s){let n=0;for(const [k,v] of SWG_HELIX)if(s>=v)n=k;return n}
+function swgState(){const m=IMEM||{},own=(IMITEMS&&IMITEMS.ids)||new Set(),has=id=>own.has(id),nd=forNodes(),c=imCtx(m),hotf=forHotf(),man=S.forOwn||{};
+  const axe=has('HELIX_CHOPPER')?50:has('FIGSTONE_AXE')?25:has('FIG_AXE')?15:0,arm=has('HELIX_ARMOR_CHESTPLATE')?20:has('FIG_CHESTPLATE')?10:has('CANOPY_CHESTPLATE')?6:0;
+  const neck=has('HONEYCOMB_NECKLACE')?5:has('MANGROVE_LOCKET')?1:0,brac=has('VEILSHROOM_BRACELET')?5:has('MANGROVE_GRIPPERS')?1:0;
+  const hs=Math.min(50,+nd.sweep||0),mad=+nd.foraging_madness>0,lot=+nd.lottery>0,ag=Math.min(5,forPerk('agatha_power')),mi=Math.min(5,forPerk('miria_power')||forPerk('mirias_power')),vul=forAttrLv('helix_sharpening');
+  const st=(m.attributes&&(m.attributes.stacks||m.attributes))||{},uniq=Object.values(st).filter(v=>+v>0).length,ms=has('DAVIDS_CLOAK')?Math.min(30,Math.floor(uniq/5)):0;
+  let dav=0;for(let i=1;i<=ms;i++)dav+=i<=5?1:i<=10?2:i<=15?3:i<=20?4:5;
+  const pets=(m.pets_data&&m.pets_data.pets)||[],plv=t=>{let b=0;pets.forEach(p=>{if(p.type===t){let l=1;try{l=typeof petLv==='function'?petLv(p):100}catch(_){l=100}b=Math.max(b,+l||1)}});return b};
+  const sloth=Math.round(25*plv('SLOTH')/100),frog=Math.round(10*plv('FROG')/100),pet=Math.max(sloth,frog);
+  const est=axe+arm*4+neck+brac+hs+(mad?10:0)+(lot?10:0)+ag*5+mi*5+vul*15+dav+pet;
+  return {has,nd,c,hotf,man,axe,arm,neck,brac,hs,mad,lot,ag,mi,vul,uniq,ms,dav,sloth,pet,est,lv:c.sk('foraging')}}
+// [key, name, remaining Sweep, rough hours, how, gate text or '']
+function swgSources(s,now){const T4=s.hotf!=null&&s.hotf<4?'Heart of the Forest 4':'',T8=s.hotf!=null&&s.hotf<8?'Heart of the Forest 8':'',pb=k=>forPerk(k)>0;
+  const L=[
+   ...(()=>{const out=[],bands=[[10,0.5],[20,5],[30,10],[40,15],[50,20]];let from=s.hs;for(const [to,h] of bands){if(from>=to)continue;out.push(['hotf'+to,'Heart of the Forest: Sweep perk, level '+from+' to '+to,to-from,h*(to-from)/10,'+1 Sweep per level. Spend Forest Whispers on it. The first 10 levels are cheap (about 4,300 whispers); each band after costs a lot more.','']);from=to}return out})(),
+   ['madness','Heart of the Forest: Foraging Madness',s.mad?0:10,0.2,'+10 Sweep for one token.',T4],
+   ['lottery','Heart of the Forest: Lottery',s.lot?0:10,0.2,'+10 Sweep for one token. It became flat Sweep in the Helix update.',T4],
+   ['agpower','Agatha’s Power, level '+s.ag+' to 5',(5-s.ag)*5,(5-s.ag)*1,'+5 Sweep per level. Agatha’s shop, paid with coupons from her contests.',''],
+   ['mipower','Miria’s Power to level 5',(5-s.mi)*5,(5-s.mi)*1.5,'+5 Sweep per level, on top of Agatha’s. Miria’s shop on Torrhus Canyon.',T4],
+   ['vulture','Vulture shard (Helix Sharpening), level '+s.vul+' to 10',(10-s.vul)*15,(10-s.vul)*0.7,'+15 Sweep on Helix per level, +150 at max. The biggest Helix source. Buy Vulture shards in Miria’s shop and absorb them. 48 shards to max.',T4],
+   ['chopper','Helix Chopper',50-s.axe,4,'+50 Sweep base'+(s.axe?', +'+(50-s.axe)+' over your axe':'')+'. It also gains 1 Sweep every 20,000 logs. Needs Helix logs and Flexbone.',T4||(s.lv!=null&&s.lv<20?'Foraging 20':'')],
+   ['helixarmor','Helix armor, all four pieces',80-s.arm*4,10,'+20 Sweep a piece, 80 for the set'+(s.arm?' (your set gives '+s.arm*4+')':'')+'.',T4],
+   ['necklace','Honeycomb Necklace',5-s.neck,2,'+5 Sweep. Upgraded from the Mangrove Locket.',T4],
+   ['bracelet','Veilshroom Bracelet',5-s.brac,2,'+5 Sweep. Upgraded from the Mangrove Grippers.',T4],
+   ['david','David’s Cloak milestones ('+s.uniq+' of 150 attributes)',100-s.dav,(100-s.dav)*0.35,'A milestone every 5 unique attributes. The later ones give 5 Sweep each, 100 in total. Use the Attributes tab, easiest first.'+(s.has('DAVIDS_CLOAK')?'':' You need David’s Cloak first.'),''],
+   ['sloth','Sloth pet to level 100',25-s.pet,8,'+25 Sweep at level 100, the best pet for Sweep. I haven’t confirmed how it is obtained; check the pet in game.',T4],
+   ['fstr','Heart of the Forest: Forest Strength',50,8,'Up to +50 Sweep. Scales with the perk level and your Strength, capped at 1,000 Strength.',T8],
+   ['fspd','Heart of the Forest: Forest Speed',50,8,'Up to +50 Sweep. Scales with the perk level and your Speed, capped at 500 Speed.',T8],
+   ['tadgang','Tadgang shard (Unity is Strength)',11,3,'About +11 Sweep at level 10 with 55 Common attributes. Catch it with a Pocket Black Hole in the Murkwater Loch water.',''],
+   ['milestones','Tree gift milestones (Fig, Mangrove, Helix)',42,40,'+7 from Fig, +14 from Mangrove, +21 from Helix at tier 7. They come by themselves while you cut. They all count on every tree.',''],
+   ['pbfig','Fig personal best',pb('fig_personal_best')?0:Math.round(now*0.1),3,'+10% of all your Sweep. Cut 100,000 Fig logs in one Starlyn contest.',''],
+   ['pbman','Mangrove personal best',pb('mangrove_personal_best')?0:Math.round(now*0.1),4,'+10% of all your Sweep. Cut 100,000 Mangrove logs in one contest.',''],
+   ['pbhel','Helix personal best',pb('helix_personal_best')?0:Math.round(now*0.1),5,'+10% of all your Sweep. Cut 100,000 Helix logs in one contest.',T4]];
+  return L.map(x=>({k:x[0],nm:x[1],sw:Math.max(0,Math.round(x[2])),h:Math.max(0.1,x[3]),how:x[4],lock:x[5],done:!!s.man['swg_'+x[0]]})).filter(x=>x.sw>0&&!x.done).sort((a,b)=>(!!a.lock-!!b.lock)||(b.sw/b.h-a.sw/a.h))}
+function swgCard(){if(!IMEM)return '';const s=swgState(),typed=+S.swNow>0,now=typed?+S.swNow:s.est,goal=+S.swGoal||750,src=swgSources(s,now),gap=Math.max(0,goal-now);
+  const open=src.filter(x=>!x.lock),nx=open[0]||null,hr=h=>h<1?Math.round(h*60)+' min':Math.round(h)+' h';
+  let run=now,hit=-1;const rows=src.map((x,i)=>{run+=x.sw;const r=run;if(hit<0&&r>=goal)hit=i;return {x,r}});
+  const li=(o,i)=>`<li class="${o.x===nx?'fnow':''}">${eRow('',`+${o.x.sw} Sweep: ${esc(o.x.nm)} <span class="dim" style="font-weight:400">${o.x.lock?'needs '+esc(o.x.lock):'about '+hr(o.x.h)}</span>`,`${esc(o.x.how)}<br>Takes you to about <b>${fmt(o.r)}</b> Sweep (${swgLogs(o.r)} Helix logs a swing).<br><button type="button" class="chipb" data-forown="swg_${o.x.k}">I already have this</button>`,o.x.lock?eTag(o.x.lock):o.x===nx?eTag('do next',1):'')}</li>`;
+  const need=hit>=0?rows.slice(0,hit+1):rows,rest=hit>=0?rows.slice(hit+1):[];
+  return `<div class="card" id="swgCard"><h2 class="loh">Sweep goal: ${fmt(goal)} on Helix</h2>
+    <p>${typed?`You are at <b>${fmt(now)}</b> Sweep`:`From what I can see you have at least <b>${fmt(now)}</b> Sweep on Helix`}: <b>${swgLogs(now)}</b> logs a swing. ${gap?`You need <b>${fmt(gap)}</b> more for ${fmt(goal)} (${swgLogs(goal)} logs a swing).`:'<b class="good">You have reached this goal.</b>'}</p>
+    <div class="swgin"><label>Your Sweep in game <input type="number" inputmode="numeric" data-swnow value="${typed?+S.swNow:''}" placeholder="${s.est}"></label><span class="dim">Goal</span>${[600,750,890,1190].map(g=>`<button type="button" class="chipb${goal===g?' on':''}" data-swgoal="${g}">${g}</button>`).join('')}</div>
+    <p class="fhnote">Type the Sweep your stats show while holding your axe on Torrhus Canyon. My own count misses tree milestones, axe log bonuses, boosters and the Strength and Speed perks, so it runs low.</p>
+    ${gap&&nx?`<div class="fornext"><div><div class="dim">Your next step</div><b>+${nx.sw} Sweep: ${esc(nx.nm)}</b><div>${esc(nx.how)}</div><div class="dim">About ${hr(nx.h)}. Takes you to about ${fmt(now+nx.sw)}.</div></div></div>`:''}
+    ${gap?`<h3 class="swgh">The path to ${fmt(goal)}, best Sweep for the time first</h3><ol class="forpath">${need.map(li).join('')}</ol>${hit<0?'<p class="note">Everything I know adds up to less than this goal. The rest comes from Sweep Boosters on your gear and the axe’s log bonus.</p>':''}`:''}
+    ${rest.length?`<details class="swgmore"><summary>${rest.length} more ${gap?'after the goal':'Sweep sources'} (toward max)</summary><ol class="forpath">${rest.map(li).join('')}</ol></details>`:''}
+    <p class="fhnote">Helix logs per swing: 540 Sweep is 10, 640 is 11, 740 is 12, 890 is 13, 1,190 is 15. Hours are my rough estimates. Sources and amounts are from the wiki and foragingstats.com.</p></div>`}
+(function(){const o=renderImFor;renderImFor=function(){o.apply(this,arguments);try{const el=$('imforBody');if(!el||!IMEM)return;
+    el.querySelectorAll('.card').forEach(c=>{const h=c.querySelector('h2');if(h&&/Next easiest Sweep/.test(h.textContent))c.remove()});
+    const d=document.createElement('div');d.innerHTML=swgCard();const card=d.firstElementChild,first=el.querySelector('.card');if(card&&first)first.insertAdjacentElement('afterend',card)}catch(e){}};
+  if(document.addEventListener){document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-swgoal]');if(!b)return;S.swGoal=+b.dataset.swgoal;try{save()}catch(_){}renderImFor()});
+    document.addEventListener('change',e=>{const i=e.target;if(!i||!i.matches||!i.matches('[data-swnow]'))return;S.swNow=+i.value||0;try{save()}catch(_){}renderImFor()})}})();
+// ---------- one next step on top of every tab that has a ladder ----------
+function imNextBoxes(){if(!IMEM)return;for(const t of ['imload','imacc','imshard','imattr','immin','imroad','imslay','immine','impets']){const el=$(t+'Body');if(!el||el.querySelector('.imnextbox'))continue;
+    let li=el.querySelector('li.fnow .imt');if(!li){const tg=[...el.querySelectorAll('.imr:not(.done) .tag.lo-swap')][0];li=tg?tg.closest('.imr').querySelector('.imt'):null}if(!li)continue;const tt=li.querySelector('.tt'),dd=li.querySelector('.dd');if(!tt)continue;
+    const d=document.createElement('div');d.className='card imnextbox';const dtx=dd?dd.cloneNode(true):null;if(dtx)dtx.querySelectorAll('button').forEach(b=>b.remove());
+    d.innerHTML=`<div class="fornext"><div><div class="dim">Your next step</div><b>${tt.innerHTML}</b>${dtx?`<div>${dtx.innerHTML}</div>`:''}</div></div>`;
+    const st=el.querySelector('.imstat');if(st)st.insertAdjacentElement('afterend',d);else el.insertBefore(d,el.firstChild)}}
+(function(){if(typeof imDecorate==='function'){const o=imDecorate;imDecorate=function(){o();try{imNextBoxes()}catch(_){}}}})();
 
 /* ---------- craft flips: buy materials, craft, sell ---------- */
 let SLOTCOST=null;

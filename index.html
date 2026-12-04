@@ -2755,6 +2755,28 @@ function imNextBoxes(){if(!IMEM)return;for(const t of ['immin','imroad','imslay'
     d.innerHTML=`<div class="fornext"><div><div class="dim">Your next step</div><b>${tt.innerHTML}</b>${dtx?`<div>${dtx.innerHTML}</div>`:''}</div></div>`;
     const st=el.querySelector('.imstat');if(st)st.insertAdjacentElement('afterend',d);else el.insertBefore(d,el.firstChild)}}
 (function(){if(typeof imDecorate==='function'){const o=imDecorate;imDecorate=function(){o();try{imNextBoxes()}catch(_){}}}})();
+// ===== Game plan (top of Progress): Quinn's priorities + this week's mayor + minions to keep down =====
+// His order: Foraging (Helix money) > Mining (meanwhile, late-game money) > Dungeons > shards for those > a little Fishing and Farming.
+const PLAN_GOALS=[['imfor','Foraging','Main money: get to Helix with 750 Sweep.'],['immine','Mining','Do this while foraging gear waits. Late-game money.'],['imdung','Dungeons','Grind Catacombs and gear.'],['imfish','Fishing','A little when you can.'],['imgard','Farming','A little when you can.']];
+const PLAN_MAYOR={Cole:'immine',Paul:'imdung',Marina:'imfish',Finnegan:'imgard',Aatrox:'imslay'};
+const PLAN_MIN=[['COW','Cow','Leather for backpacks and sacks.'],['CHICKEN','Chicken','Eggs for Super Enchanted Eggs and pet crafts.']];
+function planStep(tab){const el=$(tab+'Body');if(!el)return null;const box=tab==='imfor'?(el.querySelector('#swgCard .fornext')||el.querySelector('.fornext')):el.querySelector('.fornext');if(!box)return null;const b=box.querySelector('b');if(!b)return null;
+  let t=b.textContent.trim(),d='';const par=b.parentElement,sib=(par.matches&&par.matches('.fornext > div')?b:par).nextElementSibling;if(sib&&!sib.classList.contains('dim'))d=sib.textContent.trim();
+  if(par!==box.firstElementChild&&par.textContent.length>t.length)t=par.textContent.trim();return {t:t.slice(0,160),d:d.slice(0,200)}}
+function planCard(){if(!IMEM)return '';const mayor=(typeof ELECRAW!=='undefined'&&ELECRAW&&ELECRAW.mayor&&ELECRAW.mayor.name)||'',mt=PLAN_MAYOR[mayor],tip=(typeof MAYOR_TIPS!=='undefined'&&MAYOR_TIPS[mayor])||null;
+  const steps=PLAN_GOALS.map(g=>({g,s:planStep(g[0])})),extra=mt&&!PLAN_GOALS.some(g=>g[0]===mt)?{g:[mt,'Slayers','Boosted by the mayor.'],s:planStep(mt)}:null;
+  let order=steps.slice();if(extra)order.unshift(extra);else if(mt){const i=order.findIndex(x=>x.g[0]===mt);if(i>0)order.unshift(order.splice(i,1)[0])}
+  const lead=order.find(x=>x.s)||null;
+  const cg=(IMEM.player_data&&IMEM.player_data.crafted_generators)||[],tier=t=>{let b=0;cg.forEach(g=>{const z=g.match(/^(.*)_(\d+)$/);if(z&&z[1]===t)b=Math.max(b,+z[2])});return b};
+  let craft='';try{const mel=$('imminBody'),r=mel&&[...mel.querySelectorAll('.imr')].find(x=>/missing|make|craft/i.test((x.querySelector('.tag')||{}).textContent||''));if(r){const tt=r.querySelector('.tt');if(tt)craft=tt.textContent.trim().slice(0,90)}}catch(_){}
+  return `<div class="card" id="planCard"><h2 class="loh">Your game plan</h2>
+    ${lead?`<div class="fornext"><div><div class="dim">Do this now${mt&&lead.g[0]===mt?' (mayor '+esc(mayor)+' boosts '+esc(lead.g[1].toLowerCase())+')':''}</div><b>${esc(lead.g[1])}: ${esc(lead.s.t)}</b>${lead.s.d?`<div>${esc(lead.s.d)}</div>`:''}<button type="button" class="chipb" data-plantab="${lead.g[0]}">Open ${esc(lead.g[1])}</button></div></div>`:''}
+    ${mayor?`<p class="fhnote"><b>Mayor ${esc(mayor)}:</b> ${tip?esc(tip[0])+'. '+esc(tip[1]):'no special plan for this mayor.'}${mt?'':' Nothing here changes your order, so follow the list below.'}</p>`:''}
+    <div class="forg">Your priorities, in order</div><div class="imlist">${order.map((x,i)=>`<div class="imr imq" data-plantab="${x.g[0]}" style="cursor:pointer"><div class="imt"><div class="tt">${i+1}. ${esc(x.g[1])} <span class="dim" style="font-weight:400">${esc(x.g[2])}</span></div><div class="dd">${x.s?'<b>Next:</b> '+esc(x.s.t):'Open the tab for the next step.'}</div></div>${mt===x.g[0]?eTag('mayor',1):''}</div>`).join('')}</div>
+    <div class="forg">Minions to keep down</div><div class="imlist">${PLAN_MIN.map(p=>eRow('',esc(p[1])+' Minion'+(tier(p[0])?' '+eDim('your best: tier '+tier(p[0])):''),esc(p[2])+(tier(p[0])?'':' You haven’t crafted one yet.'),tier(p[0])?'':eTag('craft',1))).join('')}${eRow('','For your next big craft',(craft?'From the Minions tab: '+esc(craft)+'. ':'')+'The Minions tab lists what each minion is for. Hypixel doesn’t share which minions are placed, so check your island.')}</div>
+    <p class="fhnote">Shards for each goal are listed on that goal’s tab. When the mayor boosts one of your goals, it moves to the top.</p></div>`}
+(function(){if(typeof imDecorate==='function'){const o=imDecorate;imDecorate=function(){o();try{const el=$('ironBody');if(!el||!IMEM)return;const old=el.querySelector('#planCard'),html=planCard();if(!html)return;const d=document.createElement('div');d.innerHTML=html;const card=d.firstElementChild;if(old){if(old.innerHTML!==card.innerHTML)old.replaceWith(card)}else{const st=el.querySelector('.imstat');if(st)st.insertAdjacentElement('afterend',card);else el.insertBefore(card,el.firstChild)}}catch(_){}}}
+  if(document.addEventListener)document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-plantab]');if(!b)return;try{showTab(b.dataset.plantab)}catch(_){const t=document.getElementById('tab_'+b.dataset.plantab);if(t)t.click()}})})();
 
 /* ---------- craft flips: buy materials, craft, sell ---------- */
 let SLOTCOST=null;

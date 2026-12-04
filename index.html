@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SkyBlock Flipper</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..24,400,0&display=block" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&family=Silkscreen:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&family=Red+Hat+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..24,400,0&display=block" rel="stylesheet">
 <style>
 /* Deepslate and coin gold. Forge slots look like inventory slots, expanded rows look like item tooltips, accessory names carry their rarity colour. */
 :root{--bg:#25252a;--panel:#2c2c32;--card:#313138;--raise:#3a3a43;--line:#44444e;--line2:#565662;--text:#edece7;--dim:#a8a7a1;--faint:#7d7c78;
@@ -568,6 +568,116 @@ ol.forpath li.fdone{opacity:.55}ol.forpath li.fnow::before{opacity:1;color:var(-
 .imstat{margin:0 0 10px;font-size:12.5px;line-height:1.5;display:grid;gap:4px}.imstat .chipb{margin-left:6px}.imt>button[data-imhave]{margin-top:6px}
 
 .swgin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.swgin input{width:7.5em;padding:8px;font:inherit;border:1px solid var(--line2);border-radius:6px;background:transparent;color:inherit;margin-left:6px}.swgh{font-size:1em;margin:14px 0 6px}.swgmore{margin-top:10px}.swgmore summary{cursor:pointer;padding:8px 0}.imnextbox{padding-top:4px;padding-bottom:4px}
+
+/* ===== Questline skin (from Quinn's Stitch export, direction 2: editorial minimal). Flat, dark, lavender focus, few boxes. ===== */
+:root{--bg:#14121A;--panel:#1C1A23;--card:#1C1A23;--raise:#2B2932;--line:#2B2932;--line2:#484554;--text:#E5E0EC;--dim:#C9C4D6;--faint:#938EA0;
+  --gold:#C9BFFF;--goldbg:#2B2932;--good:#86EFAC;--ok:#86EFAC;--warn:#FFB957;--bad:#FFB4AB;--accent:#C9BFFF;--slot:#201E27;--bevd:transparent;--bevl:transparent;
+  --ql-primary:#C9BFFF;--ql-on-primary:#2F009C;--ql-hero:#927EFF;--ql-on-hero:#1A0066;--ql-done:#86EFAC;--ql-done-bg:#163324;
+  --display:"Afacad Flux","Instrument Sans",system-ui,sans-serif;--body:"Instrument Sans",system-ui,"Segoe UI",Roboto,sans-serif;--mono:"Spline Sans Mono",ui-monospace,Menlo,monospace}
+body{background:var(--bg);color:var(--text);font-family:var(--body)}
+h1,h2,h3,.loh,header .brand,header h1{font-family:var(--display);letter-spacing:-.1px;text-transform:none}
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+/* cards stop being boxes: a section with air above it and a hairline, nothing else */
+.card,.wrap{background:transparent;border:0;border-radius:0;padding:18px 0 6px;box-shadow:none}
+.card+.card,.card~.card{border-top:1px solid var(--line)}
+.loh{font-size:22px;line-height:28px;font-weight:600;margin:0 0 4px;color:var(--text)}
+.swgh,.forg{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--faint);margin:18px 0 4px}
+.fhnote,.note{color:var(--faint);opacity:1;font-size:13px;line-height:19px}
+.dim{color:var(--faint)}
+b,strong{font-weight:600}
+a{color:var(--ql-primary)}
+/* the one focal block */
+.fornext{background:var(--ql-hero);color:var(--ql-on-hero);border:0;border-radius:14px;padding:16px;margin:10px 0 6px;gap:14px;align-items:flex-start;transform-origin:50% 0}
+.fornext .dim{color:var(--ql-on-hero);opacity:.72;font-size:12px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.fornext b{font-family:var(--display);font-size:22px;line-height:27px;font-weight:700;letter-spacing:-.2px;display:block;margin:2px 0 4px;color:var(--ql-on-hero)}
+.fornext div{color:var(--ql-on-hero)}
+.fornext div b{display:inline;font:600 inherit;font-family:var(--body);font-size:inherit;line-height:inherit;margin:0}
+.fornext>div>b:first-of-type,.fornext>div>div:first-child+b{font-family:var(--display);font-size:22px;line-height:27px;font-weight:700;display:block;margin:2px 0 4px}
+.fornext .chipb,.fornext button{background:var(--bg);color:var(--text);border:0;margin:10px 0 0;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;box-shadow:none}
+.fornext .warn,.fornext .good{color:var(--ql-on-hero)}
+.fornext .imslot{background:rgba(20,18,26,.18);width:52px;height:52px;flex:0 0 52px;border-radius:12px}
+.fornext .imslot img.ic{width:36px;height:36px}
+.imnextbox{padding:6px 0 0;border-top:0!important}
+/* a second "full setup" block right after the hero stays quiet */
+.fornext+.fornext{background:var(--panel);color:var(--text)}
+.fornext+.fornext div,.fornext+.fornext b{color:var(--text)}
+.fornext+.fornext .dim{color:var(--faint)}
+/* rows: hairlines only */
+.imr{border-top:1px solid var(--line);padding:12px 0;gap:12px;align-items:flex-start}
+.imlist>.imr:first-child,.forpath li:first-child .imr{border-top:0}
+.imr .tt{font-weight:600;font-size:15px;line-height:21px;color:var(--text)}
+.imr .dd{color:var(--dim);font-size:13.5px;line-height:19px;margin-top:2px}
+.imr.done .tt,.forpath li.fdone .tt{color:var(--dim)}
+.imr.done{opacity:.6}
+.imslot{background:var(--slot);border:0;border-radius:10px;width:40px;height:40px;flex:0 0 40px;opacity:1}
+.imslot img.ic{width:28px;height:28px;image-rendering:pixelated}
+.forpath li.fdone .imslot,.imr.done .imslot{opacity:.55}
+/* ladder states: an icon and a word, never colour alone */
+.forpath{counter-reset:fp}
+.forpath li{padding-left:34px}
+.forpath li.fdone{opacity:1}
+.forpath li::before{content:counter(fp);top:13px;width:22px;height:22px;line-height:22px;text-align:center;border-radius:99px;font:500 11px/22px var(--mono);color:var(--faint);background:var(--slot);opacity:1}
+.forpath li.fdone::before{content:"check";font:400 15px/22px "Material Symbols Outlined";color:#052E16;background:var(--ql-done)}
+.forpath li.fnow::before{content:"play_arrow";font:400 16px/22px "Material Symbols Outlined";color:var(--ql-on-primary);background:var(--ql-primary)}
+.forpath li.fnow .tt{color:var(--ql-primary)}
+.tag{display:inline-block;font:600 11px/16px var(--body);letter-spacing:.3px;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--slot);border:0;color:var(--dim);margin:2px 0 0 8px;white-space:nowrap}
+.tag.lo-swap{background:var(--ql-primary);color:var(--ql-on-primary);border:0}
+.chipb{border:1px solid var(--line2);background:transparent;color:var(--dim);border-radius:99px;min-height:36px;padding:0 14px;font:600 13px var(--body);box-shadow:none}
+.chipb.on{background:var(--ql-primary);border-color:var(--ql-primary);color:var(--ql-on-primary)}
+.ebar,.kbar{height:6px;border:0;border-radius:99px;background:var(--raise);overflow:hidden;margin:8px 0}
+.ebar i,.kbar i{display:block;height:100%;border-radius:99px;background:var(--ql-primary);transform-origin:0 50%}
+.imstat{color:var(--faint);font:500 12px/18px var(--mono)}
+.imstat .dim{font:inherit;color:var(--faint)}
+.imstat .chipb{min-height:28px;padding:0 10px;font-size:12px}
+input,select{background:var(--panel);border:1px solid var(--line2);color:var(--text);border-radius:10px}
+.swgin input{background:var(--panel);border-color:var(--line2);border-radius:10px}
+details.swgmore summary{color:var(--ql-primary);font-weight:600}
+.warn{color:var(--warn)}.good{color:var(--good)}
+/* tab bar: pills with a game item on each */
+nav{background:var(--bg);border-color:var(--line)}
+nav button,nav button.minor{border:0!important;border-radius:99px!important;color:var(--faint);font:600 13px var(--body);background:transparent}
+nav button.on,nav button.on:hover{background:var(--ql-primary)!important;color:var(--ql-on-primary)!important;border:0!important}
+nav button .navic{width:20px;height:20px;image-rendering:pixelated;flex:none}
+nav button.on .navic{filter:none}
+/* motion: one entrance per tab, quick state changes, nothing looping */
+@keyframes qlIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes qlHero{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes qlBar{from{transform:scaleX(0)}to{transform:none}}
+section.on>div>.card{animation:qlIn .28s cubic-bezier(.2,0,0,1) both}
+section.on>div>.card:nth-child(2){animation-delay:.03s}section.on>div>.card:nth-child(3){animation-delay:.06s}section.on>div>.card:nth-child(4){animation-delay:.09s}section.on>div>.card:nth-child(n+5){animation-delay:.12s}
+section.on .fornext{animation:qlHero .32s cubic-bezier(.2,0,0,1) both}
+section.on .ebar i,section.on .kbar i{animation:qlBar .6s cubic-bezier(.2,0,0,1) both}
+.imr{animation:none}
+nav button,.chipb,.tag,.imr,.fhc{transition:background-color .15s ease-out,color .15s ease-out,transform .1s ease-out,opacity .15s ease-out}
+button:active,.chipb:active,nav button:active{transform:scale(.96)}
+[data-plantab]:active{transform:scale(.99)}
+.forpath li.fnow::before{transition:transform .15s ease-out}
+@media (hover:hover){.imr[data-plantab]:hover .tt{color:var(--ql-primary)}}
+:focus-visible{outline:2px solid var(--ql-primary);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){section.on>div>.card,section.on .fornext,section.on .ebar i,section.on .kbar i{animation:none}*{transition:none!important}}
+@media (max-width:760px){main{padding:8px 16px 28px}.loh{font-size:20px;line-height:26px}nav{border-top:1px solid var(--line)!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;gap:4px!important}nav button,nav button.minor{flex:0 0 auto!important;min-width:64px!important;min-height:48px;padding:6px 12px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px}}
+/* fixes after the first look */
+.card{gap:2px}
+.card h2,.loh{border:0!important;padding-bottom:0!important;margin:0 0 6px}
+.card>p{margin:4px 0}
+.fornext .dim{text-transform:none;letter-spacing:0;font-size:13px;font-weight:400;opacity:.8}
+.fornext>div>.dim:first-child,.fornext>div>div.dim[style]{text-transform:uppercase;letter-spacing:.3px;font-size:12px;font-weight:600;opacity:.72}
+.fornext>div>div.dim[style]~div{font-size:13.5px;line-height:19px;opacity:.9}
+.fornext>div>div.dim[style]{margin-top:12px!important;padding-top:10px;border-top:1px solid rgba(26,0,102,.22)}
+.imstat .warn{font-family:var(--body);font-size:13px}
+nav button .navic{display:block;margin:0 auto}
+.forpath li.fdone::before{content:"\2713";font:700 13px/22px var(--body)}
+.forpath li.fnow::before{content:"\25B6\FE0E";font:400 9px/22px var(--body);padding-left:1px}
+.imt>button[data-imhave],.imr .dd .chipb{min-height:30px;padding:0 12px;font-size:12px;margin:8px 0 0}
+section#iron.on{display:flex;flex-direction:column}
+section#iron #ironBody{order:1}section#iron #immayor{order:2}
+#immayor .fornext{background:var(--panel);animation:none}
+#immayor .fornext div,#immayor .fornext b{color:var(--text)}#immayor .fornext .dim{color:var(--faint)}
+.forpath li.fdone::before{content:"";background:var(--ql-done) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%23052E16' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat}
+.forpath li.fnow::before{content:"";background:var(--ql-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M8.5 6.5v9l7-4.5z' fill='%232F009C'/%3E%3C/svg%3E") center/22px no-repeat}
+body .tag,body .imr .tag{font:600 11px/16px var(--body);letter-spacing:.3px;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--slot);border:0;color:var(--dim);display:inline-block}
+body .tag.lo-swap,body .imr .tag.lo-swap{background:var(--ql-primary);color:var(--ql-on-primary)}
+#planCard .imr .dd,#collCard .imr .dd,#swgCard .imr .dd{display:block!important}
 </style>
 </head>
 <body>
@@ -2803,6 +2913,16 @@ function collCard(){if(!IMEM)return '';if(!COLLALL){collLoadAll();return '<div c
     ${place.length?`<div class="forg">Minions to place, least finished collection first${slots?' (you have '+slots+' slots)':''}</div><ol class="forpath">${place.map(li).join('')}</ol><p class="fhnote">Combat, animal and fishing collections are not worth grinding by hand. Swap a minion out once its collections are maxed. Hypixel doesn’t share which minions are placed, so check your island.</p>`:'<p class="good">Every minion collection is maxed.</p>'}
     ${byHand.length?`<details class="swgmore"><summary>${byHand.length} collections to finish by hand</summary>${['FORAGING','MINING','FARMING','FISHING','COMBAT','RIFT'].map(hand).join('')}${[...new Set(byHand.map(r=>r.c.g))].filter(g=>!COLL_GN[g]).map(hand).join('')}</details>`:''}</div>`}
 (function(){const o=renderImMin;renderImMin=function(){o.apply(this,arguments);try{const el=$('imminBody');if(!el||!IMEM)return;const old=el.querySelector('#collCard');if(old)old.remove();el.querySelectorAll('.imnextbox').forEach(x=>x.remove());const d=document.createElement('div');d.innerHTML=collCard();const card=d.firstElementChild;if(!card)return;const st=el.querySelector('.imstat');if(st)st.insertAdjacentElement('afterend',card);else el.insertBefore(card,el.firstChild)}catch(e){}}})();
+// ===== Game images, SkyCrypt style: an item on every Ironman tab button and on rows that name a minion, pet or collection =====
+const NAV_ICON={iron:'NETHER_STAR',imload:'DIAMOND_CHESTPLATE',imacc:'TALISMAN_OF_POWER',imshard:'PRISMARINE_SHARD',imfor:'FIGSTONE_AXE',imattr:'ATTRIBUTE_SHARD',immin:'COBBLESTONE_GENERATOR_1',imroad:'DRAGON_EGG',imslay:'MADDOX_BATPHONE',imvoid:'VOIDEDGE_KATANA',imdung:'WITHER_CATALYST',immine:'TITANIUM_DRILL_1',imgard:'FERMENTO_HELMET',impets:'PET_ENDER_DRAGON',imfish:'FISHING_ROD'};
+const ROW_ICON=[[/^(.+?) Minion\b/,m=>m[1].toUpperCase().replace(/,.*$/,'').replace(/ /g,'_').replace('CAVE_SPIDER','CAVESPIDER')+'_GENERATOR_1'],[/^(Ammonite|Lion|Black Cat|Skeleton|Golden Dragon|Ender Dragon)$/,m=>'PET_'+m[1].toUpperCase().replace(/ /g,'_')]];
+function qlIcons(){try{document.querySelectorAll('nav button[id^="tab_"]').forEach(b=>{if(b.querySelector('.navic'))return;const id=NAV_ICON[b.id.slice(4)];if(!id)return;const im=document.createElement('img');im.className='navic';im.alt='';im.loading='lazy';im.src=iconUrl(id);im.onerror=()=>im.remove();b.insertBefore(im,b.firstChild)})}catch(_){}
+  try{for(const t of ['immin','imdung','iron']){const el=$(t==='iron'?'ironBody':t+'Body');if(!el)continue;el.querySelectorAll('.imr').forEach(r=>{if(r.querySelector('.imslot')||r.dataset.qli)return;r.dataset.qli=1;const tt=r.querySelector('.tt');if(!tt)return;const txt=(tt.childNodes[0]&&tt.childNodes[0].textContent||tt.textContent).trim();for(const [re,fn] of ROW_ICON){const m=txt.match(re);if(!m)continue;const s=document.createElement('span');s.className='imslot';const im=document.createElement('img');im.className='ic';im.alt='';im.loading='lazy';im.src=iconUrl(fn(m));im.onerror=()=>s.remove();s.appendChild(im);r.insertBefore(s,r.firstChild);break}})}}catch(_){}
+  // collections: the item itself
+  try{const cc=document.getElementById('collCard');if(cc&&typeof COLLALL!=='undefined'&&COLLALL)cc.querySelectorAll('details .imr').forEach(r=>{if(r.querySelector('.imslot')||r.dataset.qli)return;r.dataset.qli=1;const tt=r.querySelector('.tt');if(!tt)return;const nm=tt.textContent.split(':')[0].trim(),c=COLLALL.find(x=>x.name===nm);if(!c)return;const s=document.createElement('span');s.className='imslot';const im=document.createElement('img');im.className='ic';im.alt='';im.loading='lazy';im.src=iconUrl(c.key.replace(/:/g,'-'));im.onerror=()=>s.remove();s.appendChild(im);r.insertBefore(s,r.firstChild)})}catch(_){}}
+(function(){if(typeof imDecorate==='function'){const o=imDecorate;imDecorate=function(){o();qlIcons()}}
+  if(document.addEventListener){const go=()=>setTimeout(qlIcons,50);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+    if(typeof MutationObserver!=='undefined')setTimeout(()=>{const n=document.getElementById('tabs');if(n)new MutationObserver(()=>setTimeout(qlIcons,0)).observe(n,{childList:true})},0)}})();
 
 /* ---------- craft flips: buy materials, craft, sell ---------- */
 let SLOTCOST=null;

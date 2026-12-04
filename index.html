@@ -2253,13 +2253,15 @@ const MIN_WANT=[
  ['CREEPER','Gunpowder for the Explosive Bow, which is good on Floor 7.','hard',[]],
  ['VAMPIRE','Hemovibe for the Blood Donor talisman line. A long grind.','hard',['BLOOD_DONOR_TALISMAN']],
  ['SNOW','Snow for the Winter Water Orb (Bobbin’ Time ultimate enchant).','hard',[]],
- ['FISHING','Unlocks fishing collections without fishing, gives Water Orb materials and Prismarine for Whale Bait.','hard',['SEA_CREATURE_TALISMAN','SPONGE_BELT','PRISMARINE_NECKLACE']],
- ['CLAY','Clay for the Clay Bracelet, Hotspot Talisman and the Bayou Water Orb.','hard',['CLAY_BRACELET','HOTSPOT_TALISMAN','WATER_ORB']],
- ['COW','Leather for backpacks and sacks.','hard',[]],
- ['CHICKEN','Feathers and eggs for pet crafts, and it feeds the Sparrow and Seagull attributes.','hard',[]],
+ ['FISHING','Fish, sponge and prismarine are needed in bulk for gear and Whale Bait, and lava fishing gives none of them. Once you only lava fish, this minion is your supply.','hard',['SEA_CREATURE_TALISMAN','SPONGE_BELT','PRISMARINE_NECKLACE']],
+ ['LILY_PAD','Lily Pads for the Rod of Champions and Rod of Legends. Needed in bulk, and lava fishing gives none.','hard',['CHAMP_ROD','LEGEND_ROD']],
+ ['CLAY','Clay for the Clay Bracelet, Hotspot Talisman and the Bayou Water Orb. Needed in bulk, and lava fishing gives none.','hard',['CLAY_BRACELET','HOTSPOT_TALISMAN','WATER_ORB']],
+ ['COW','Leather for backpacks and sacks. Also pet crafts, minion tiers and museum items.','hard',[]],
+ ['CHICKEN','Eggs for Super Enchanted Eggs and pet crafts, feathers, and it feeds the Sparrow and Seagull attributes.','hard',[]],
  ['SHEEP','Wool for the Rift Leggings upgrade and the Demonic power stone.','hard',[]],
  ['PIG','Pork for the Art of War in the Year of the Pig.','hard',[]],
- ['SKELETON','Bones for museum crafts and its own upgrades.','hard',[]],
+ ['SKELETON','Bones for the Bonemerang and museum crafts. Far better than grinding bones by hand.','hard',[]],
+ ['RABBIT','Rabbit drops for pet crafts, minion tiers and museum items.','hard',[]],
  ['SLIME','Easiest money minion to max. Also Slime Hat and museum crafts.','coins',['SLIME_HAT']],
  ['SHEEP','Easy money minion, quick to set up.','coins',[]],
  ['RABBIT','Easy money minion: a bit more per day than Sheep, slower to get going.','coins',[]]];
@@ -2284,7 +2286,7 @@ function renderImMin(){const el=$('imminBody');if(!el)return;if(!IMEM){el.innerH
   const newTypes=opts.filter(o=>o.n===1&&o.u.ok!==false).slice(0,6);
   const want=x=>row(x.t+'_GENERATOR_1',`${esc(pretty(x.t))} Minion <span class="dim" style="font-weight:400">${x.have?'you have tier '+roman(x.have):x.u.ok===false?'locked':'not crafted yet'}</span><div class="dim" style="font-weight:400;font-size:13px">${esc(x.why)}</div>`,`${x.ids.length&&IMITEMS&&IMITEMS.api?(x.missing.length?`<b>You still need:</b> ${x.missing.map(i=>esc(pretty(i))).join(', ')}.`:'<span class="good">You already have everything it\u2019s needed for.</span>'):''}${x.u.ok===false?`<br>Needs ${esc(x.u.txt)} collection (${fmt(x.u.have)} of ${fmt(x.u.need)}).`:x.u.txt?`<br><span class="dim">Unlock: ${esc(x.u.txt)}</span>`:''}${x.have&&x.have<11?`<br>Upgrade it toward tier XI: higher tiers work much faster.`:''}`,x.have?`<span class="tag">T${x.have}</span>`:x.u.ok===false?'<span class="tag">locked</span>':'<span class="tag lo-swap">get it</span>');
   const card2=`<div class="card"><h2 class="loh">What to have placed</h2>
-    <p class="fhnote">From the Ironman Sweats minion guide. Use minions for the collections and crafts you need first, and for coins only after that. You rarely need more than 2 of one type.</p><div class="forg">Worth placing, and what for</div><div class="imlist">${grp.hard.map(want).join('')}</div>
+    <p class="fhnote">From the Ironman Sweats minion guide. Use minions for the collections and crafts you need first, and for coins only after that. You rarely need more than 2 of one type.</p><p class="fhnote"><b>How to pick:</b> water fishing minions (Fishing, Lily Pad, Clay) because you stop water fishing once you lava fish. Animal minions (Cow, Chicken, Pig, Sheep, Rabbit) for pets, minion tiers and museum items. Combat minions level their own collections much faster than you can by hand, above all Enderman, Blaze and Magma Cube.</p><div class="forg">Worth placing, and what for</div><div class="imlist">${grp.hard.map(want).join('')}</div>
     <div class="forg">Money minions, easiest to max first</div><div class="imlist">${grp.coins.map(want).join('')}</div>
     <p class="fhnote">${esc(MIN_MAYBE)}</p><p class="fhnote">${esc(MIN_SKIP)}</p><div class="forg">Cheap new types, only for the unique-minion count</div><div class="imlist">${newTypes.length?newTypes.map(o=>row(o.t+'_GENERATOR_1',`${esc(pretty(o.t))} Minion I`,`You have no ${esc(pretty(o.t))} minion yet. Placing one grows that collection while you’re away, unlocking its recipes and SkyBlock XP, and it counts as a new unique minion. Needs: ${esc(recTxt(o.rec))}.`,'<span class="tag lo-swap">new</span>')).join(''):'<p class="note">You have every minion type you can craft right now.</p>'}</div>
     <div class="forg">Upgrades that matter</div><div class="imlist">

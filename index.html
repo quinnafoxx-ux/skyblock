@@ -2749,8 +2749,8 @@ function swgCard(){if(!IMEM)return '';const s=swgState(),typed=+S.swNow>0,now=ty
   if(document.addEventListener){document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-swgoal]');if(!b)return;S.swGoal=+b.dataset.swgoal;try{save()}catch(_){}renderImFor()});
     document.addEventListener('change',e=>{const i=e.target;if(!i||!i.matches||!i.matches('[data-swnow]'))return;S.swNow=+i.value||0;try{save()}catch(_){}renderImFor()})}})();
 // ---------- one next step on top of every tab that has a ladder ----------
-function imNextBoxes(){if(!IMEM)return;for(const t of ['imload','imacc','imshard','imattr','immin','imroad','imslay','immine','impets']){const el=$(t+'Body');if(!el||el.querySelector('.imnextbox'))continue;
-    let li=el.querySelector('li.fnow .imt');if(!li){const tg=[...el.querySelectorAll('.imr:not(.done) .tag.lo-swap')][0];li=tg?tg.closest('.imr').querySelector('.imt'):null}if(!li)continue;const tt=li.querySelector('.tt'),dd=li.querySelector('.dd');if(!tt)continue;
+function imNextBoxes(){if(!IMEM)return;for(const t of ['immin','imroad','imslay','immine','impets']){const el=$(t+'Body');if(!el||el.querySelector('.imnextbox'))continue;
+    let li=el.querySelector('li.fnow .imt');if(!li)continue;const tt=li.querySelector('.tt'),dd=li.querySelector('.dd');if(!tt)continue;
     const d=document.createElement('div');d.className='card imnextbox';const dtx=dd?dd.cloneNode(true):null;if(dtx)dtx.querySelectorAll('button').forEach(b=>b.remove());
     d.innerHTML=`<div class="fornext"><div><div class="dim">Your next step</div><b>${tt.innerHTML}</b>${dtx?`<div>${dtx.innerHTML}</div>`:''}</div></div>`;
     const st=el.querySelector('.imstat');if(st)st.insertAdjacentElement('afterend',d);else el.insertBefore(d,el.firstChild)}}
